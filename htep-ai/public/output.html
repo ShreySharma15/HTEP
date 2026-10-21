@@ -65,6 +65,28 @@
         <!-- Document type / urgency / timing chips -->
         <div id="resultMeta" class="result-meta" hidden></div>
 
+        <!-- Token check: words read from the document vs words that reached the record -->
+        <section id="tokenCheck" class="card info-card token-card" hidden aria-labelledby="tokenCheckTitle">
+            <div class="card-header" id="tokenCheckTitle"><i class="fas fa-scale-balanced" aria-hidden="true"></i> Token check</div>
+            <div class="token-grid">
+                <div class="token-stat"><span class="label">Read from document</span><strong id="tcSource">–</strong></div>
+                <div class="token-stat"><span class="label">Reflected in output</span><strong id="tcReflected">–</strong></div>
+                <div class="token-stat"><span class="label">Token loss</span><strong id="tcLost">–</strong></div>
+                <div class="token-stat"><span class="label">Loss</span><strong id="tcLossPct">–</strong></div>
+            </div>
+            <div class="token-bar" role="img" id="tcBar"><span id="tcBarFill"></span></div>
+            <p class="token-note">Words the OCR read from the page, top to bottom, compared with the words in the extracted
+                record. Field labels such as &ldquo;Patient Name:&rdquo; count as lost: they become field names, not values.</p>
+            <details class="token-details" id="tcLostDetails" hidden>
+                <summary>Words not in the output (<span id="tcLostCount"></span>)</summary>
+                <div class="token-list" id="tcLostList"></div>
+            </details>
+            <details class="token-details" id="tcExtraDetails" hidden>
+                <summary>Words in the output but not on the page (<span id="tcExtraCount"></span>)</summary>
+                <div class="token-list" id="tcExtraList"></div>
+            </details>
+        </section>
+
         <!-- Fields that came from the AI reader and were not found in the scanned text -->
         <div id="reviewBanner" class="review-banner" role="status" hidden>
             <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
@@ -209,6 +231,8 @@
             renderMeta(data.classification || {}, data.timings || {}, data.vlm || {}, data.ocr_location);
             fillForm(data);
             renderCorrections(data.corrections || []);
+            renderTokenCheck(data.token_check);
+            tokenCheck = data.token_check || null;
             setupAiCard(data);
 
             setupToggle('correctionsToggle', 'correctionsBody');
@@ -427,8 +451,49 @@
             setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
+        function renderTokenCheck(tc) {
+            if (!tc || typeof tc.source_tokens !== 'number') return;
+            const set = (id, text) => { document.getElementById(id).textContent = text; };
+            set('tcSource', tc.source_tokens);
+            set('tcReflected', tc.reflected_tokens);
+            set('tcLost', tc.lost_tokens);
+            set('tcLossPct', tc.loss_pct.toFixed(1) + '%');
+
+            const kept = tc.source_tokens ? 100 - tc.loss_pct : 0;
+            document.getElementById('tcBarFill').style.width = kept + '%';
+            document.getElementById('tcBar').setAttribute('aria-label',
+                kept.toFixed(1) + '% of the document\'s words are in the output');
+
+            const fill = (detailsId, countId, listId, words, total) => {
+                if (!words || !words.length) return;
+                set(countId, total);
+                const list = document.getElementById(listId);
+                words.forEach(w => {
+                    const chip = document.createElement('span');
+                    chip.className = 'token-chip';
+                    chip.textContent = w;
+                    list.appendChild(chip);
+                });
+                if (total > words.length) {
+                    const more = document.createElement('span');
+                    more.className = 'token-more';
+                    more.textContent = '+' + (total - words.length) + ' more';
+                    list.appendChild(more);
+                }
+                document.getElementById(detailsId).hidden = false;
+            };
+            fill('tcLostDetails', 'tcLostCount', 'tcLostList', tc.lost, tc.lost_tokens);
+            fill('tcExtraDetails', 'tcExtraCount', 'tcExtraList', tc.not_in_document,
+                 tc.not_in_document_count ?? (tc.not_in_document || []).length);
+            document.getElementById('tokenCheck').hidden = false;
+        }
+
+        let tokenCheck = null;
+
         function exportJson() {
-            download(JSON.stringify(collectRecord(), null, 2), 'application/json', 'json');
+            const record = collectRecord();
+            if (tokenCheck) record.token_check = tokenCheck;
+            download(JSON.stringify(record, null, 2), 'application/json', 'json');
         }
 
         // One row per medicine, with the patient details repeated so the file

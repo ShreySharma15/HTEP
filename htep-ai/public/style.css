@@ -1514,3 +1514,91 @@ footer {
     padding: 0.9rem 0.5rem;
     color: var(--text-muted);
 }
+
+/* ===============================
+   TOKEN CHECK
+=============================== */
+
+.token-card {
+    margin-bottom: 1.5rem;
+}
+
+.token-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1rem 1.5rem;
+    padding: 1.25rem 1.5rem 0.75rem;
+}
+
+.token-stat .label {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+}
+
+.token-stat strong {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.token-bar {
+    height: 8px;
+    margin: 0.25rem 1.5rem 0.75rem;
+    border-radius: 999px;
+    background: var(--warning-soft);
+    overflow: hidden;
+}
+
+.token-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: var(--accent);
+}
+
+.token-note {
+    margin: 0 1.5rem 0.75rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.token-details {
+    margin: 0 1.5rem 0.75rem;
+    font-size: 0.9rem;
+}
+
+.token-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.token-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding-top: 0.6rem;
+}
+
+.token-chip {
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface-2);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text);
+}
+
+.token-more {
+    align-self: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}

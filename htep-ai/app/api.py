@@ -36,6 +36,7 @@ ALLOWED_SUFFIXES = {".pdf", ".png", ".jpg", ".jpeg"}
 
 from src.ocr.extractor import DocumentTooLargeError, OCRPage
 from src.pipeline.digitizer import Digitizer, merge_vlm_result
+from src.pipeline.token_check import token_check
 
 # -------------------------------
 # FLASK APP
@@ -200,7 +201,8 @@ def merge():
     record, sources, review = merge_vlm_result(
         body.get("extracted_data"), body.get("field_sources"), body["vlm_data"], str(body.get("ocr_text") or ""),
     )
-    return jsonify({"extracted_data": record, "field_sources": sources, "review_required": review})
+    return jsonify({"extracted_data": record, "field_sources": sources, "review_required": review,
+                    "token_check": token_check(str(body.get("ocr_text") or ""), record)})
 
 
 @app.errorhandler(RequestEntityTooLarge)

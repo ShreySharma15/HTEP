@@ -287,3 +287,47 @@ def test_extract_endpoint_rejects_bad_input(client):
     test_client, _ = client
     assert test_client.post("/api/extract", json={"pages": []}).status_code == 400
     assert test_client.post("/api/extract", json={"pages": [{"text": "x", "confidence": "high"}]}).status_code == 400
+
+
+# ---------------------------------------------------------------- token check
+
+from src.pipeline.token_check import token_check, tokenize
+
+
+def test_tokenize_trims_edge_punctuation_only():
+    assert tokenize("Name: John, Tab. Dolo 650mg 1-0-1 (5%) 0.5ml 24/09/2025.") == \
+        ["name", "john", "tab", "dolo", "650mg", "1-0-1", "5%", "0.5ml", "24", "09", "2025"]
+    # Words OCR fused together split like the record's separate words
+    assert tokenize("Dr.Lee Age/Sex:60/F") == ["dr", "lee", "age", "sex", "60", "f"]
+
+
+def test_words_repeated_in_the_record_are_still_on_the_page():
+    tc = token_check("Consultant: Dr. Lee", {"doctor_name": "Dr. Lee", "instructions": ["Consultant: Dr. Lee"]})
+    assert tc["reflected_tokens"] == 3 and tc["lost_tokens"] == 0
+    assert tc["not_in_document"] == []
+
+
+def test_token_check_counts_loss_like_the_spec():
+    # 35 words on the page, 25 of them in the record: 10 lost (28.6%)
+    page = " ".join(f"w{i}" for i in range(35))
+    record = {"instructions": [" ".join(f"w{i}" for i in range(25))]}
+    tc = token_check(page, record)
+    assert (tc["source_tokens"], tc["reflected_tokens"], tc["lost_tokens"], tc["loss_pct"]) == (35, 25, 10, 28.6)
+    assert tc["lost"] == [f"w{i}" for i in range(25, 35)]   # in reading order
+
+
+def test_token_check_counts_repeats_and_flags_words_not_on_the_page():
+    page = "Dolo 650mg Dolo 650mg Sex: M"
+    record = {"gender": "Male", "medicines": [{"name": "Dolo", "dosage": "650mg"}]}
+    tc = token_check(page, record)
+    assert tc["reflected_tokens"] == 2               # second Dolo/650mg not in the record
+    assert tc["lost"] == ["dolo", "650mg", "sex", "m"]
+    assert tc["not_in_document"] == ["male"] and tc["not_in_document_count"] == 1
+
+
+def test_digitize_response_includes_token_check():
+    result = Digitizer(ocr=FakeOCR(PRESCRIPTION), vlm=FakeVLM(enabled=False)).process("rx.png")
+    tc = result["token_check"]
+    assert tc["source_tokens"] == len(tokenize(PRESCRIPTION))
+    assert 0 < tc["reflected_tokens"] < tc["source_tokens"]
+    assert tc["loss_pct"] == round(100 * tc["lost_tokens"] / tc["source_tokens"], 1)

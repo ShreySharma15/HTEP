@@ -43,6 +43,12 @@ upload (PDF / PNG / JPEG)
   only if it also appears in the OCR text, allowing small OCR errors. VLMs
   can invent plausible medicines; those are kept but flagged for a person to
   check, never silently trusted.
+- **Token check** (`src/pipeline/token_check.py`): the review page shows how
+  many words the OCR read from the document (top to bottom), how many of them
+  appear in the extracted record, and the loss as a count and a percentage.
+  It lists the words that did not reach the record and any words in the
+  record that are not on the page. Field labels such as "Patient Name:" count
+  as lost, since they become field names rather than values.
 - Uploaded files are deleted as soon as they are processed.
 
 HTEP helps with data entry. It does not give medical advice, and a person

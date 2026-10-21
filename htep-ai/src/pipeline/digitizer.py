@@ -34,6 +34,7 @@ from src.nlp.medical_extractor import MedicalDocExtractor
 from src.nlp.ocr_postprocessor import OCRPostProcessor
 from src.ocr.extractor import OCRExtractor, OCRPage, render_pdf_pages
 from src.pipeline.grounding import is_grounded
+from src.pipeline.token_check import token_check
 from src.vlm.client import VLMClient
 
 logger = logging.getLogger(__name__)
@@ -124,6 +125,7 @@ class Digitizer:
             "classification": classification,
             "vlm": vlm_info,
             "page_image": page_image,
+            "token_check": token_check(ocr_text, record),
             "timings": timings,
         }
 
