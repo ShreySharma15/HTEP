@@ -38,6 +38,9 @@ scispacy==0.6.2
 matplotlib==3.9.2
 seaborn==0.13.2
 
+# Statistical Testing
+scipy>=1.11.0
+
 # Jupyter for exploration and development
 jupyter==1.1.1
 ipykernel==6.29.5

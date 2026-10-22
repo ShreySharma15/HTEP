@@ -1,0 +1,930 @@
+{
+  "metadata": {
+    "evaluation_date": "2026-08-02 21:52:27",
+    "ground_truth_file": "C:\\Users\\Karthik\\Documents\\HTEP\\htep-ai\\tests\\ground_truth.json",
+    "project_root": "C:\\Users\\Karthik\\Documents\\HTEP\\htep-ai"
+  },
+  "aggregate": {
+    "total_samples": 37,
+    "successful_samples": 37,
+    "total_runtime_s": 673.01,
+    "cer": {
+      "mean": 0.0145,
+      "stdev": 0.0094,
+      "printed_mean": 0.0096,
+      "printed_stdev": 0.0078,
+      "handwritten_mean": 0.0209,
+      "handwritten_stdev": 0.0072,
+      "printed_count": 21,
+      "handwritten_count": 16
+    },
+    "wer": {
+      "mean": 0.0831,
+      "stdev": 0.0397
+    },
+    "entity_precision": {
+      "mean": 0.915,
+      "stdev": 0.0979
+    },
+    "entity_recall": {
+      "mean": 0.8591,
+      "stdev": 0.1218
+    },
+    "entity_f1": {
+      "mean": 0.8854,
+      "stdev": 0.1088
+    },
+    "runtime": {
+      "mean_s": 18.189,
+      "stdev_s": 7.585,
+      "min_s": 7.158,
+      "max_s": 47.794,
+      "total_s": 673.01
+    }
+  },
+  "statistical_tests": {
+    "printed_vs_handwritten_cer": {
+      "observed_diff": -0.011900182336561862,
+      "ci_lower": -0.01680910800651417,
+      "ci_upper": -0.006206927887277914,
+      "p_value": 0.0,
+      "n_bootstrap": 10000,
+      "confidence": 0.95,
+      "description": "Bootstrap test: Is printed CER significantly different from handwritten CER?"
+    },
+    "entity_f1_vs_baseline": {
+      "statistic": 0.0,
+      "p_value": 1.0993851342017748e-07,
+      "baseline": 0.5,
+      "significant_at_005": "True",
+      "significant_at_001": "True",
+      "description": "Wilcoxon signed-rank test: Is entity F1 significantly different from 0.50 baseline?"
+    },
+    "cer_vs_baseline": {
+      "statistic": 0.0,
+      "p_value": 1.1397432479304981e-07,
+      "baseline": 0.1,
+      "significant_at_005": "True",
+      "significant_at_001": "True",
+      "description": "Wilcoxon signed-rank test: Is CER significantly different from 0.10 baseline?"
+    }
+  },
+  "per_sample": [
+    {
+      "image": "data/raw/test3.png",
+      "type": "printed",
+      "cer": 0.0134,
+      "wer": 0.0769,
+      "precision": 0.8889,
+      "recall": 0.8889,
+      "f1": 0.8889,
+      "entity_tp": 16,
+      "entity_gt_count": 18,
+      "entity_pred_count": 18,
+      "ocr_time_s": 17.988,
+      "extraction_time_s": 0.563,
+      "total_time_s": 18.552,
+      "pred_text_preview": "CityCare Hospital \u2013 Discharge Summary\nPatient Name : Vikas Reddy\nPatient ID : CH-3021\nAge\n:45\nGender\n: Male\nAdmission Date: 02/08/2025\nDischarge Date: 07/08/2025\nDiagnosis:\n- Type 2 Diabetes Mellitus ",
+      "gt_fields_missing": [
+        "instructions:- Continue medications, avoid high-sugar foods.",
+        "instructions:- Visit endocrinology OPD after 15 days."
+      ],
+      "pred_fields_extra": [
+        "instructions:Continue medications, avoid high-sugar foods.",
+        "instructions:Visit endocrinology OPD after 15 days."
+      ]
+    },
+    {
+      "image": "data/raw/test.jpeg",
+      "type": "handwritten",
+      "cer": 0.0,
+      "wer": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "entity_tp": 1,
+      "entity_gt_count": 1,
+      "entity_pred_count": 1,
+      "ocr_time_s": 7.106,
+      "extraction_time_s": 0.052,
+      "total_time_s": 7.158,
+      "pred_text_preview": "Paracetamol\nParacetmol\nParcetmal",
+      "gt_fields_missing": [],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_1.png",
+      "type": "printed",
+      "cer": 0.0051,
+      "wer": 0.0492,
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.9474,
+      "entity_tp": 18,
+      "entity_gt_count": 20,
+      "entity_pred_count": 18,
+      "ocr_time_s": 11.587,
+      "extraction_time_s": 0.393,
+      "total_time_s": 11.981,
+      "pred_text_preview": "Sunrise Clinic - Discharge Summary\nPatient Name : Sarah Garcia\nPatient ID : CH-4338\nAge : 80\nGender : Female\nDate:24/09/2025\nDiagnosis:\n- cardiomyopathy\n- measles\nTreatment Summary:\n- Budesonide 10mg ",
+      "gt_fields_missing": [
+        "hospital:Sunrise Clinic",
+        "medicines.frequency:before sleep"
+      ],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_2.png",
+      "type": "printed",
+      "cer": 0.0059,
+      "wer": 0.0556,
+      "precision": 1.0,
+      "recall": 0.8667,
+      "f1": 0.9286,
+      "entity_tp": 13,
+      "entity_gt_count": 15,
+      "entity_pred_count": 13,
+      "ocr_time_s": 10.384,
+      "extraction_time_s": 0.22,
+      "total_time_s": 10.605,
+      "pred_text_preview": "Sunrise Clinic - Discharge Summary\nPatient Name : Robert Miller\nPatient ID : CH-2830\nAge : 56\nGender : Male\nDate:12/03/2025\nDiagnosis:\n- leukemia\n- sinusitis\nTreatment Summary:\n- Doxycycline 500mg bef",
+      "gt_fields_missing": [
+        "hospital:Sunrise Clinic",
+        "medicines.frequency:before sleep"
+      ],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_3.png",
+      "type": "printed",
+      "cer": 0.0053,
+      "wer": 0.05,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "entity_tp": 17,
+      "entity_gt_count": 17,
+      "entity_pred_count": 17,
+      "ocr_time_s": 10.312,
+      "extraction_time_s": 0.241,
+      "total_time_s": 10.553,
+      "pred_text_preview": "Sunrise Clinic - Discharge Summary\nPatient Name : Laura Brown\nPatient ID : CH-3263\nAge : 48\nGender : Female\nDate:06/12/2025\nDiagnosis:\n- sickle cell disease\nTreatment Summary:\n- Clonazepam 5mg every 8",
+      "gt_fields_missing": [],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_4.png",
+      "type": "printed",
+      "cer": 0.0051,
+      "wer": 0.0469,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "entity_tp": 19,
+      "entity_gt_count": 19,
+      "entity_pred_count": 19,
+      "ocr_time_s": 10.656,
+      "extraction_time_s": 0.422,
+      "total_time_s": 11.079,
+      "pred_text_preview": "Sunrise Clinic - Discharge Summary\nPatient Name : Jane Davis\nPatient ID : CH-7240\nAge : 21\nGender : Female\nDate:09/04/2025\nDiagnosis:\n- type 2 diabetes\nTreatment Summary:\n- Bupropion 10mg twice daily\n",
+      "gt_fields_missing": [],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_5.png",
+      "type": "printed",
+      "cer": 0.0052,
+      "wer": 0.0484,
+      "precision": 1.0,
+      "recall": 0.8947,
+      "f1": 0.9444,
+      "entity_tp": 17,
+      "entity_gt_count": 19,
+      "entity_pred_count": 17,
+      "ocr_time_s": 10.955,
+      "extraction_time_s": 0.407,
+      "total_time_s": 11.363,
+      "pred_text_preview": "Sunrise Clinic - Discharge Summary\nPatient Name : Jane Williams\nPatient ID : CH-5243\nAge : 21\nGender : Female\nDate:20/11/2025\nDiagnosis:\n- raynaud disease\nTreatment Summary:\n- Lisinopril 500mg before ",
+      "gt_fields_missing": [
+        "hospital:Sunrise Clinic",
+        "medicines.frequency:before sleep"
+      ],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_6.png",
+      "type": "printed",
+      "cer": 0.0258,
+      "wer": 0.1143,
+      "precision": 1.0,
+      "recall": 0.9444,
+      "f1": 0.9714,
+      "entity_tp": 17,
+      "entity_gt_count": 18,
+      "entity_pred_count": 17,
+      "ocr_time_s": 12.488,
+      "extraction_time_s": 0.476,
+      "total_time_s": 12.965,
+      "pred_text_preview": "Mercy Medical Center - Discharge Summary\nPatient Name : Emma Nakamura\nPatient ID : CH-7951\nAge : 52\nGender : Female\nDate:19/04/2025\nVitals:\nBP:135/72\nTemp: 100.4F\nPulse : 86 bpm\nDiagnosis:\n- anxiety\nT",
+      "gt_fields_missing": [
+        "medicines.frequency:after meals"
+      ],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_7.png",
+      "type": "printed",
+      "cer": 0.0022,
+      "wer": 0.0267,
+      "precision": 1.0,
+      "recall": 0.9524,
+      "f1": 0.9756,
+      "entity_tp": 20,
+      "entity_gt_count": 21,
+      "entity_pred_count": 20,
+      "ocr_time_s": 12.862,
+      "extraction_time_s": 0.507,
+      "total_time_s": 13.37,
+      "pred_text_preview": "Sunrise Clinic - Discharge Summary\nPatient Name : Aisha Johnson\nPatient ID : CH-3116\nAge : 73\nGender : Female\nDate :14/02/2025\nDiagnosis:\n- lung cancer\n- emphysema\nTreatment Summary:\n- Ipratropium 50m",
+      "gt_fields_missing": [
+        "medicines.frequency:before sleep"
+      ],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_8.png",
+      "type": "printed",
+      "cer": 0.0045,
+      "wer": 0.0429,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "entity_tp": 20,
+      "entity_gt_count": 20,
+      "entity_pred_count": 20,
+      "ocr_time_s": 12.782,
+      "extraction_time_s": 0.41,
+      "total_time_s": 13.193,
+      "pred_text_preview": "CityCare Hospital - Discharge Summary\nPatient Name : Laura Garcia\nPatient ID : CH-1936\nAge : 70\nGender : Male\nDate:20/04/2025\nDiagnosis:\n- infection\nTreatment Summary:\n- Verapamil 50mg once daily\n- Le",
+      "gt_fields_missing": [],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_9.png",
+      "type": "printed",
+      "cer": 0.0207,
+      "wer": 0.0923,
+      "precision": 1.0,
+      "recall": 0.9412,
+      "f1": 0.9697,
+      "entity_tp": 16,
+      "entity_gt_count": 17,
+      "entity_pred_count": 16,
+      "ocr_time_s": 12.227,
+      "extraction_time_s": 0.39,
+      "total_time_s": 12.618,
+      "pred_text_preview": "St. Mary's Hospital - Discharge Summary\nPatient Name : Sarah Ali\nPatient ID : CH-9407\nAge : 60\nGender : Male\nDate:23/10/2025\nVitals:\nBP:113/93\nPulse : 62 bpm\nDiagnosis:\n- sciatica\n- tetanus\nTreatment ",
+      "gt_fields_missing": [
+        "medicines.frequency:after meals"
+      ],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_10.png",
+      "type": "printed",
+      "cer": 0.0051,
+      "wer": 0.0484,
+      "precision": 1.0,
+      "recall": 0.9444,
+      "f1": 0.9714,
+      "entity_tp": 17,
+      "entity_gt_count": 18,
+      "entity_pred_count": 17,
+      "ocr_time_s": 11.418,
+      "extraction_time_s": 0.233,
+      "total_time_s": 11.652,
+      "pred_text_preview": "Apollo Health Centre - Discharge Summary\nPatient Name : Mei Ali\nPatient ID : CH-9376\nAge : 38\nGender : Female\nDate:21/02/2025\nDiagnosis:\n- dementia\nTreatment Summary:\n- Amoxicillin 100mg before sleep\n",
+      "gt_fields_missing": [
+        "medicines.frequency:before sleep"
+      ],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_11.png",
+      "type": "printed",
+      "cer": 0.0045,
+      "wer": 0.0411,
+      "precision": 0.8571,
+      "recall": 0.9,
+      "f1": 0.878,
+      "entity_tp": 18,
+      "entity_gt_count": 20,
+      "entity_pred_count": 21,
+      "ocr_time_s": 13.905,
+      "extraction_time_s": 0.471,
+      "total_time_s": 14.378,
+      "pred_text_preview": "General Hospital - Discharge Summary\nPatient Name : Michael Johnson\nPatient ID : CH-2046\nAge : 51\nGender : Female\nDate:22/09/2025\nDiagnosis:\n- diarrhea\nTreatment Summary:\n- Oxcarbazepine 5mg morning a",
+      "gt_fields_missing": [
+        "doctor_name:Dr. Lee",
+        "medicines.frequency:morning and night"
+      ],
+      "pred_fields_extra": [
+        "doctor_name:Dr. ink plenty of fluids.",
+        "medicines.frequency:morning",
+        "medicines.name:Potassium"
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_12.png",
+      "type": "printed",
+      "cer": 0.0246,
+      "wer": 0.0896,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "entity_tp": 17,
+      "entity_gt_count": 17,
+      "entity_pred_count": 17,
+      "ocr_time_s": 14.249,
+      "extraction_time_s": 0.57,
+      "total_time_s": 14.82,
+      "pred_text_preview": "CityCare Hospital - Discharge Summary\nPatient Name : Laura Johnson\nPatient ID : CH-6641\nAge : 39\nGender : Female\nDate:19/03/2025\nVitals:\nBP:133/70\nTemp : 98.8F\nPulse : 70 bpm\nDiagnosis:\n- hypoglycemia",
+      "gt_fields_missing": [],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_13.png",
+      "type": "printed",
+      "cer": 0.005,
+      "wer": 0.0469,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "entity_tp": 17,
+      "entity_gt_count": 17,
+      "entity_pred_count": 17,
+      "ocr_time_s": 15.436,
+      "extraction_time_s": 0.629,
+      "total_time_s": 16.067,
+      "pred_text_preview": "Apollo Health Centre - Discharge Summary\nPatient Name : Fatima O'Brien\nPatient ID : CH-6230\nAge : 78\nGender : Female\nDate:16/03/2025\nDiagnosis:\n- prostatitis\nTreatment Summary:\n- Allopurinol 10mg twic",
+      "gt_fields_missing": [],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_14.png",
+      "type": "printed",
+      "cer": 0.0063,
+      "wer": 0.06,
+      "precision": 1.0,
+      "recall": 0.9286,
+      "f1": 0.963,
+      "entity_tp": 13,
+      "entity_gt_count": 14,
+      "entity_pred_count": 13,
+      "ocr_time_s": 13.76,
+      "extraction_time_s": 0.299,
+      "total_time_s": 14.06,
+      "pred_text_preview": "CityCare Hospital - Discharge Summary\nPatient Name : Fatima O'Brien\nPatient ID : CH-9850\nAge : 30\nGender : Male\nDate:22/11/2025\nDiagnosis:\n- hepatitis c\nTreatment Summary:\n- Baclofen 500mg once daily\n",
+      "gt_fields_missing": [
+        "hospital:CityCare Hospital"
+      ],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_15.png",
+      "type": "handwritten",
+      "cer": 0.0214,
+      "wer": 0.1186,
+      "precision": 0.6429,
+      "recall": 0.5625,
+      "f1": 0.6,
+      "entity_tp": 9,
+      "entity_gt_count": 16,
+      "entity_pred_count": 14,
+      "ocr_time_s": 17.565,
+      "extraction_time_s": 0.335,
+      "total_time_s": 17.902,
+      "pred_text_preview": "Metro City Clinic \u2013 Discharge Summary\nPatient Name : Mei Jones\nPatient ID : CH-5405\nAge : 26\nGender : Male\nDate : 24/03/2025\nDiagnosis:\n- infertility\n\u2013 benign prostatic hyperplasia\nTreatment Summary:\n",
+      "gt_fields_missing": [
+        "diagnosis:benign prostatic hyperplasia",
+        "doctor_name:Dr. Rodriguez",
+        "instructions:- Avoid high-sugar foods.",
+        "instructions:- Drink plenty of fluids.",
+        "instructions:- Maintain a low-sodium diet.",
+        "medicines.dosage:500mg",
+        "medicines.frequency:before sleep"
+      ],
+      "pred_fields_extra": [
+        "diagnosis:Prostatic Hyperplasia",
+        "doctor_name:Dr. ink plenty of fluids.",
+        "instructions:\u2013 Avoid high-sugar foods.",
+        "instructions:\u2013 Drink plenty of fluids.",
+        "instructions:\u2013 Maintain a low-sodium diet."
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_16.png",
+      "type": "handwritten",
+      "cer": 0.0222,
+      "wer": 0.1385,
+      "precision": 0.8333,
+      "recall": 0.7895,
+      "f1": 0.8108,
+      "entity_tp": 15,
+      "entity_gt_count": 19,
+      "entity_pred_count": 18,
+      "ocr_time_s": 18.34,
+      "extraction_time_s": 0.567,
+      "total_time_s": 18.908,
+      "pred_text_preview": "St. Mary's Hospital \u2013 Discharge Summary\nPatient Name': Fatima Nakamura\nPatient ID : CH-2527\nAge : 66\nGender : Female\nDate : 18/06/2025\nDiagnosis:\n- gastritis\n\u2013 schizophrenia\nTreatment Summary:\n\u2013 Rizat",
+      "gt_fields_missing": [
+        "diagnosis:schizophrenia",
+        "instructions:- Avoid high-sugar foods.",
+        "instructions:- Monitor blood sugar levels daily.",
+        "medicines.dosage:500mg"
+      ],
+      "pred_fields_extra": [
+        "diagnosis:Schizophrenia",
+        "instructions:\u2013 Avoid high-sugar foods.",
+        "instructions:\u2013 Monitor blood sugar levels daily."
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_17.png",
+      "type": "handwritten",
+      "cer": 0.0219,
+      "wer": 0.1569,
+      "precision": 0.8333,
+      "recall": 0.7143,
+      "f1": 0.7692,
+      "entity_tp": 10,
+      "entity_gt_count": 14,
+      "entity_pred_count": 12,
+      "ocr_time_s": 16.322,
+      "extraction_time_s": 0.261,
+      "total_time_s": 16.584,
+      "pred_text_preview": "Mercy Medical Center \u2013 Discharge Summary\nPatient Name : David Williams\nPatient ID : CH-3958\nAge : 62\nGender : Male\nDate : 19/03/2025\nDiagnosis:\n- tumor\nTreatment Summary:\n\u2013 Trazodone 5omg before sleep",
+      "gt_fields_missing": [
+        "instructions:- Avoid high-sugar foods.",
+        "instructions:- Monitor blood sugar levels daily.",
+        "medicines.dosage:50mg",
+        "medicines.frequency:before sleep"
+      ],
+      "pred_fields_extra": [
+        "instructions:\u2013 Avoid 'high-sugar foods.",
+        "instructions:\u2013 Monitorblood sugar levels daily."
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_18.png",
+      "type": "handwritten",
+      "cer": 0.0163,
+      "wer": 0.0882,
+      "precision": 0.9412,
+      "recall": 0.8421,
+      "f1": 0.8889,
+      "entity_tp": 16,
+      "entity_gt_count": 19,
+      "entity_pred_count": 17,
+      "ocr_time_s": 38.541,
+      "extraction_time_s": 1.696,
+      "total_time_s": 40.239,
+      "pred_text_preview": "St. Mary's Hospital \u2013 Discharge Summary\nPatient Name': David Miller\nPatient ID : CH-5519\nAge : 20\nGender : Female\nDate : 03/04/2025\nDiagnosis:\n- pleurisy\n- pancreatic cancer\nTreatment Summary:\n- Glipi",
+      "gt_fields_missing": [
+        "instructions:- Get adequate rest and avoid strenuous activity.",
+        "medicines.dosage:10mg",
+        "medicines.dosage:500mg"
+      ],
+      "pred_fields_extra": [
+        "instructions:- Get adequate rest and avoid strenuous activit"
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_19.png",
+      "type": "handwritten",
+      "cer": 0.0251,
+      "wer": 0.1231,
+      "precision": 0.8125,
+      "recall": 0.7647,
+      "f1": 0.7879,
+      "entity_tp": 13,
+      "entity_gt_count": 17,
+      "entity_pred_count": 16,
+      "ocr_time_s": 47.305,
+      "extraction_time_s": 0.488,
+      "total_time_s": 47.794,
+      "pred_text_preview": "General Hospital \u2013 Discharge Summary\nPatient Name : Mei Nakamura\nPatient ID : CH-2264\nAge : 80\nGender : Male\nDate : 22/10/2025\nVitals:\nBP:130/85\nDiagnosis:\n\u2013 chickenpox\n- rickets\nTreatment Summary:\n- ",
+      "gt_fields_missing": [
+        "diagnosis:chickenpox",
+        "instructions:- Avoid high-sugar foods.",
+        "instructions:- Get adequate rest and avoid strenuous activity.",
+        "medicines.dosage:10mg"
+      ],
+      "pred_fields_extra": [
+        "diagnosis:\u2013 chickenpox",
+        "instructions:- Get adequate rest and avoid strenuous activit",
+        "instructions:\u2013 Avoid high-sugar foods."
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_20.png",
+      "type": "handwritten",
+      "cer": 0.0152,
+      "wer": 0.0962,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8,
+      "entity_tp": 12,
+      "entity_gt_count": 15,
+      "entity_pred_count": 15,
+      "ocr_time_s": 18.16,
+      "extraction_time_s": 0.319,
+      "total_time_s": 18.479,
+      "pred_text_preview": "Sunrise Clinic \u2013 Discharge Summary\nPatient Name : Laura O'Brien\nPatient ID : CH-7985\nAge : 61\nGender : Male\nDate : 23/03/2025\nDiagnosis:\n- adhd\n\u2013 hyponatremia\nTreatment Summary:\n\u2013 Lorazepam 5mg twice ",
+      "gt_fields_missing": [
+        "diagnosis:hyponatremia",
+        "instructions:- Continue medications as prescribed.",
+        "instructions:- Maintain a low-sodium diet."
+      ],
+      "pred_fields_extra": [
+        "diagnosis:Hyponatremia",
+        "instructions:\u2013 Continue medications as prescribed.",
+        "instructions:\u2013 Maintain a low-sodium diet."
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_21.png",
+      "type": "handwritten",
+      "cer": 0.0162,
+      "wer": 0.0833,
+      "precision": 0.7333,
+      "recall": 0.6111,
+      "f1": 0.6667,
+      "entity_tp": 11,
+      "entity_gt_count": 18,
+      "entity_pred_count": 15,
+      "ocr_time_s": 19.07,
+      "extraction_time_s": 0.315,
+      "total_time_s": 19.385,
+      "pred_text_preview": "Mercy Medical Center - Discharge Summary\nPatient Name : Michael Davis\nPatient ID : CH-3327\nAge : 60\nGender : Female\nDate : 16/09/2025\nDiagnosis:\n- gallstones\n\u2013 psoriasis\nTreatment Summary:\n- Topiramat",
+      "gt_fields_missing": [
+        "diagnosis:psoriasis",
+        "doctor_name:Dr. Chen",
+        "instructions:- Drink plenty of fluids.",
+        "instructions:- Return to clinic if symptoms worsen.",
+        "medicines.dosage:10mg",
+        "medicines.dosage:500mg",
+        "medicines.frequency:after meals"
+      ],
+      "pred_fields_extra": [
+        "diagnosis:Psoriasis",
+        "doctor_name:Dr. ink plenty of fluids.",
+        "instructions:\u2013 Drink plenty of fluids.",
+        "instructions:\u2013 Return to clinic if symptoms worsen."
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_22.png",
+      "type": "printed",
+      "cer": 0.0054,
+      "wer": 0.0517,
+      "precision": 0.8824,
+      "recall": 0.8824,
+      "f1": 0.8824,
+      "entity_tp": 15,
+      "entity_gt_count": 17,
+      "entity_pred_count": 17,
+      "ocr_time_s": 18.577,
+      "extraction_time_s": 0.269,
+      "total_time_s": 18.847,
+      "pred_text_preview": "St. Mary's Hospital - Discharge Summary\nPatient Name : Carlos Jones\nPatient ID : CH-5327\nAge : 45\nGender : Female\nDate:05/09/2025\nDiagnosis:\n- huntington disease\nTreatment Summary:\n- Diclofenac 100mg ",
+      "gt_fields_missing": [
+        "doctor_name:Dr. Chen",
+        "medicines.frequency:morning and night"
+      ],
+      "pred_fields_extra": [
+        "doctor_name:Dr. ink plenty of fluids.",
+        "medicines.frequency:morning"
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_23.png",
+      "type": "printed",
+      "cer": 0.0041,
+      "wer": 0.0395,
+      "precision": 0.9444,
+      "recall": 0.8947,
+      "f1": 0.9189,
+      "entity_tp": 17,
+      "entity_gt_count": 19,
+      "entity_pred_count": 18,
+      "ocr_time_s": 21.794,
+      "extraction_time_s": 0.696,
+      "total_time_s": 22.492,
+      "pred_text_preview": "CityCare Hospital - Discharge Summary\nPatient Name : Aisha Jones\nPatient ID : CH-8475\nAge : 37\nGender : Female\nDate:11/11/2025\nDiagnosis:\n- guillain barre syndrome\n- schizophrenia\nTreatment Summary:\n-",
+      "gt_fields_missing": [
+        "doctor_name:Dr. Williams",
+        "medicines.frequency:before sleep"
+      ],
+      "pred_fields_extra": [
+        "doctor_name:Dr. ome"
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_24.png",
+      "type": "printed",
+      "cer": 0.0205,
+      "wer": 0.0923,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "entity_tp": 17,
+      "entity_gt_count": 17,
+      "entity_pred_count": 17,
+      "ocr_time_s": 19.722,
+      "extraction_time_s": 0.589,
+      "total_time_s": 20.312,
+      "pred_text_preview": "Mercy Medical Center - Discharge Summary\nPatient Name : Mei Ali\nPatient ID : CH-8492\nAge : 32\nGender : Male\nDate:07/03/2025\nVitals:\nBP:149/80\nTemp : 98.8F\nDiagnosis:\n- kidney cancer\n- edema\nTreatment ",
+      "gt_fields_missing": [],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_25.png",
+      "type": "printed",
+      "cer": 0.0212,
+      "wer": 0.1017,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "entity_tp": 17,
+      "entity_gt_count": 17,
+      "entity_pred_count": 17,
+      "ocr_time_s": 19.291,
+      "extraction_time_s": 0.524,
+      "total_time_s": 19.816,
+      "pred_text_preview": "Mercy Medical Center - Discharge Summary\nPatient Name : Michael Kumar\nPatient ID : CH-4720\nAge : 44\nGender : Male\nDate:01/07/2025\nVitals:\nBP:142/73\nTemp : 98.6F\nDiagnosis:\n- tinnitus\n- appendicitis\nTr",
+      "gt_fields_missing": [],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_26.png",
+      "type": "handwritten",
+      "cer": 0.0222,
+      "wer": 0.1385,
+      "precision": 0.7143,
+      "recall": 0.625,
+      "f1": 0.6667,
+      "entity_tp": 10,
+      "entity_gt_count": 16,
+      "entity_pred_count": 14,
+      "ocr_time_s": 21.514,
+      "extraction_time_s": 0.553,
+      "total_time_s": 22.068,
+      "pred_text_preview": "St. Mary's Hospital \u2013 Discharge Summary\nPatient Name : Emily Patel\nPatient ID : CH-7332\nAge : 29\nGender : Female\nDate : 27/10/2025\nDiagnosis:\n- rickets\n\u2013 pelvic inflammatory disease\nTreatment Summary:",
+      "gt_fields_missing": [
+        "diagnosis:pelvic inflammatory disease",
+        "instructions:- Get adequate rest and avoid strenuous activity.",
+        "instructions:- Maintain a low-sodium diet.",
+        "instructions:- Return to clinic if symptoms worsen.",
+        "medicines.dosage:10mg",
+        "medicines.frequency:after meals"
+      ],
+      "pred_fields_extra": [
+        "diagnosis:Pelvic Inflammatory Disease",
+        "instructions:- Get adequate rest and'avoid strenuous activit",
+        "instructions:\u2013 Maintain a low-sodium diet.",
+        "instructions:\u2013 Return to clinic if symptoms worsen."
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_27.png",
+      "type": "handwritten",
+      "cer": 0.0233,
+      "wer": 0.0984,
+      "precision": 0.8571,
+      "recall": 0.7059,
+      "f1": 0.7742,
+      "entity_tp": 12,
+      "entity_gt_count": 17,
+      "entity_pred_count": 14,
+      "ocr_time_s": 20.503,
+      "extraction_time_s": 0.511,
+      "total_time_s": 21.015,
+      "pred_text_preview": "St. Mary's Hospital \u2013 Discharge Summary\nPatient Name : Laura Johnson\nPatient ID : CH-4168\nAge : 34\nGender : Female\nDate : 01/10/2025\nDiagnosis:\n- psoriasis\nTreatment Summary:\n- Carbamazepine 1oomg bef",
+      "gt_fields_missing": [
+        "instructions:- Get adequate rest and avoid strenuous activity.",
+        "instructions:- Return to clinic if symptoms worsen.",
+        "medicines.dosage:100mg",
+        "medicines.dosage:50mg",
+        "medicines.frequency:before sleep"
+      ],
+      "pred_fields_extra": [
+        "instructions:- Get adequate rest and avoid strenuous activit",
+        "instructions:\u2013 Return to clinic if symptoms worsen."
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_28.png",
+      "type": "printed",
+      "cer": 0.0061,
+      "wer": 0.0577,
+      "precision": 1.0,
+      "recall": 0.9286,
+      "f1": 0.963,
+      "entity_tp": 13,
+      "entity_gt_count": 14,
+      "entity_pred_count": 13,
+      "ocr_time_s": 17.894,
+      "extraction_time_s": 0.255,
+      "total_time_s": 18.151,
+      "pred_text_preview": "CityCare Hospital - Discharge Summary\nPatient Name : Emily Ali\nPatient ID : CH-6770\nAge : 40\nGender : Male\nDate:03/01/2025\nDiagnosis:\n- lupus\nTreatment Summary:\n- Promethazine 10mg before sleep\nFollow",
+      "gt_fields_missing": [
+        "medicines.frequency:before sleep"
+      ],
+      "pred_fields_extra": []
+    },
+    {
+      "image": "data/raw/synthetic_29.png",
+      "type": "printed",
+      "cer": 0.0059,
+      "wer": 0.0545,
+      "precision": 0.875,
+      "recall": 0.8235,
+      "f1": 0.8485,
+      "entity_tp": 14,
+      "entity_gt_count": 17,
+      "entity_pred_count": 16,
+      "ocr_time_s": 16.966,
+      "extraction_time_s": 0.316,
+      "total_time_s": 17.283,
+      "pred_text_preview": "Sunrise Clinic - Discharge Summary\nPatient Name : John Garcia\nPatient ID : CH-3467\nAge : 41\nGender : Female\nDate:15/10/2025\nDiagnosis:\n- sinusitis\nTreatment Summary:\n- Cetirizine 5mg twice daily\n- Fur",
+      "gt_fields_missing": [
+        "doctor_name:Dr. Lee",
+        "hospital:Sunrise Clinic",
+        "medicines.frequency:morning and night"
+      ],
+      "pred_fields_extra": [
+        "doctor_name:Dr. ink plenty of fluids.",
+        "medicines.frequency:morning"
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_30.png",
+      "type": "handwritten",
+      "cer": 0.0273,
+      "wer": 0.12,
+      "precision": 0.8421,
+      "recall": 0.7619,
+      "f1": 0.8,
+      "entity_tp": 16,
+      "entity_gt_count": 21,
+      "entity_pred_count": 19,
+      "ocr_time_s": 23.059,
+      "extraction_time_s": 0.648,
+      "total_time_s": 23.708,
+      "pred_text_preview": "CityCare Hospital \u2013 Discharge Summary\nPatient Name : Emily Garcia\nPatient ID : CH-6796\nAge : 71\nGender : Male\nDate : 23/09/2025\nVitals:\nBP:119/95\nPulse : 98 bpm\nDiagnosis:\n\u2013 hepatitis a\n- obesity\nTrea",
+      "gt_fields_missing": [
+        "diagnosis:hepatitis a",
+        "instructions:- Avoid high-sugar foods.",
+        "instructions:- Return to clinic if symptoms worsen.",
+        "medicines.dosage:250mg",
+        "medicines.dosage:50mg"
+      ],
+      "pred_fields_extra": [
+        "diagnosis:\u2013 hepatitis a",
+        "instructions:\u2013 Avoid high-sugar foods.",
+        "instructions:\u2013 Return to clinic if symptoms worsen."
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_31.png",
+      "type": "handwritten",
+      "cer": 0.0169,
+      "wer": 0.0877,
+      "precision": 0.8462,
+      "recall": 0.7333,
+      "f1": 0.7857,
+      "entity_tp": 11,
+      "entity_gt_count": 15,
+      "entity_pred_count": 13,
+      "ocr_time_s": 18.648,
+      "extraction_time_s": 0.286,
+      "total_time_s": 18.935,
+      "pred_text_preview": "General Hospital \u2013 Discharge Summary\nPatient Name : Laura Johnson\nPatient ID : CH-8862\nAge : 67\nGender : Male\nDate : 02/10/2025\nDiagnosis:\n- ovarian cancer\n- prostate cancer\nTreatment Summary:\n\u2013 Nysta",
+      "gt_fields_missing": [
+        "instructions:- Monitor blood sugar levels daily.",
+        "instructions:- Schedule a follow-up in 2 weeks.",
+        "medicines.dosage:100mg",
+        "medicines.frequency:before sleep"
+      ],
+      "pred_fields_extra": [
+        "instructions:\u2013 Monitor blood sugar levels daily.",
+        "instructions:\u2013 Schedule a follow-up in 2 weeks."
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_32.png",
+      "type": "handwritten",
+      "cer": 0.0261,
+      "wer": 0.1311,
+      "precision": 0.9412,
+      "recall": 0.8889,
+      "f1": 0.9143,
+      "entity_tp": 16,
+      "entity_gt_count": 18,
+      "entity_pred_count": 17,
+      "ocr_time_s": 20.058,
+      "extraction_time_s": 0.516,
+      "total_time_s": 20.575,
+      "pred_text_preview": "Metro City Clinic \u2013 Discharge Summary\nPatient Name : Jane O'Brien\nPatient ID : CH-4269\nAge : 55\nGender : Female\nDate : 13/11/2025\nVitals:\nBP:149/70\nDiagnosis:\n- autism\n- vasculitis\nTreatment Summary:\n",
+      "gt_fields_missing": [
+        "instructions:- Avoid high-sugar foods.",
+        "medicines.dosage:50mg"
+      ],
+      "pred_fields_extra": [
+        "instructions:\u2013 Avoid high-sugar foods."
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_33.png",
+      "type": "handwritten",
+      "cer": 0.0208,
+      "wer": 0.1311,
+      "precision": 0.875,
+      "recall": 0.7778,
+      "f1": 0.8235,
+      "entity_tp": 14,
+      "entity_gt_count": 18,
+      "entity_pred_count": 16,
+      "ocr_time_s": 20.467,
+      "extraction_time_s": 0.562,
+      "total_time_s": 21.038,
+      "pred_text_preview": "Apollo Health Centre \u2013 Discharge Summary\nPatient Name : Carlos Nakamura\nPatient ID : CH-9705\nAge : 66\nGender : Female\nDate : 22/04/2025\nDiagnosis:\n- tinnitus\nTreatment Summary:\n\u2013 Warfarin 25omg thrice",
+      "gt_fields_missing": [
+        "instructions:- Avoid high-sugar foods.",
+        "instructions:- Monitor blood sugar levels daily.",
+        "medicines.dosage:250mg",
+        "medicines.frequency:before sleep"
+      ],
+      "pred_fields_extra": [
+        "instructions:\u2013 Avoid 'high-sugar foods.",
+        "instructions:\u2013 Monitor blood sugar levels daily."
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_34.png",
+      "type": "handwritten",
+      "cer": 0.0282,
+      "wer": 0.1061,
+      "precision": 0.9333,
+      "recall": 0.8235,
+      "f1": 0.875,
+      "entity_tp": 14,
+      "entity_gt_count": 17,
+      "entity_pred_count": 15,
+      "ocr_time_s": 21.058,
+      "extraction_time_s": 0.608,
+      "total_time_s": 21.667,
+      "pred_text_preview": "Metro City Clinic \u2013 Discharge Summary\nPatient Name : Ravi Garcia\nPatient ID : CH-7607\nAge : 64\nGender : Male\nDate : 13/04/2025\nVitals:\nBP:145/77\nTemp : 99.2F\nDiagnosis:\n- urinary incontinence\n- gastro",
+      "gt_fields_missing": [
+        "instructions:- Get adequate rest and avoid strenuous activity.",
+        "medicines.dosage:500mg",
+        "medicines.frequency:before sleep"
+      ],
+      "pred_fields_extra": [
+        "instructions:- Get adequate rest and avoid strenuous activit"
+      ]
+    },
+    {
+      "image": "data/raw/synthetic_35.png",
+      "type": "handwritten",
+      "cer": 0.0312,
+      "wer": 0.1688,
+      "precision": 0.8,
+      "recall": 0.6957,
+      "f1": 0.7442,
+      "entity_tp": 16,
+      "entity_gt_count": 23,
+      "entity_pred_count": 20,
+      "ocr_time_s": 22.731,
+      "extraction_time_s": 0.657,
+      "total_time_s": 23.391,
+      "pred_text_preview": "Metro City Clinic \u2013 Discharge Summary\nPatient Name : John Miller\nPatient ID : CH-9122\nAge : 58\nGender : Female\nDate :08/07/2025\nVitals:\nBP:117/79\nDiagnosis:\n- sepsis\n\u2013 neuropathy\nTreatment Summary:\n\u2013 ",
+      "gt_fields_missing": [
+        "diagnosis:neuropathy",
+        "doctor_name:Dr. Smith",
+        "instructions:- Drink plenty of fluids.",
+        "instructions:- Monitor blood sugar levels daily.",
+        "medicines.dosage:10mg",
+        "medicines.dosage:50mg",
+        "medicines.frequency:after meals"
+      ],
+      "pred_fields_extra": [
+        "diagnosis:\u2013 Neuropathy",
+        "doctor_name:Dr. ink plenty of fluids.",
+        "instructions:\u2013 Drink plenty of fluids.",
+        "instructions:\u2013 Monitor blood sugar levels daily."
+      ]
+    }
+  ]
+}

@@ -244,5 +244,1079 @@
         "Consultant: Dr. Smith"
       ]
     }
+  },
+  {
+    "image_path": "data/raw/synthetic_6.png",
+    "type": "printed",
+    "raw_text": "Mercy Medical Center - Discharge Summary\nPatient Name : Emma Nakamura\nPatient ID : CH-7951\nAge : 52\nGender : Female\nDate : 19/04/2025\nVitals:\n  BP : 135/72\n  Temp : 100.4F\n  Pulse : 86 bpm\nDiagnosis:\n- anxiety\nTreatment Summary:\n- Lansoprazole 5mg after meals\nFollow up instructions:\n- Get adequate rest and avoid strenuous activity.\n- Monitor blood sugar levels daily.\n- Avoid high-sugar foods.\nSignature:\nConsultant: Dr. Lee",
+    "extracted_data": {
+      "patient_name": "Emma Nakamura",
+      "age": "52",
+      "gender": "Female",
+      "date": "19/04/2025",
+      "doctor_name": "Dr. Lee",
+      "hospital": "Mercy Medical Center",
+      "diagnosis": [
+        "anxiety"
+      ],
+      "medicines": [
+        {
+          "name": "Lansoprazole",
+          "dosage": "5mg",
+          "frequency": "after meals"
+        }
+      ],
+      "vitals": {
+        "bp": "135/72",
+        "temp": "100.4F",
+        "pulse": "86"
+      },
+      "instructions": [
+        "- Get adequate rest and avoid strenuous activity.",
+        "- Monitor blood sugar levels daily.",
+        "- Avoid high-sugar foods.",
+        "Signature:",
+        "Consultant: Dr. Lee"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_7.png",
+    "type": "printed",
+    "raw_text": "Sunrise Clinic - Discharge Summary\nPatient Name : Aisha Johnson\nPatient ID : CH-3116\nAge : 73\nGender : Female\nDate : 14/02/2025\nDiagnosis:\n- lung cancer\n- emphysema\nTreatment Summary:\n- Ipratropium 50mg before sleep\n- Tetracycline 10mg once daily\n- Colchicine 100mg once daily\nFollow up instructions:\n- Schedule a follow-up in 2 weeks.\n- Return to clinic if symptoms worsen.\n- Get adequate rest and avoid strenuous activity.\nSignature:\nConsultant: Dr. Williams",
+    "extracted_data": {
+      "patient_name": "Aisha Johnson",
+      "age": "73",
+      "gender": "Female",
+      "date": "14/02/2025",
+      "doctor_name": "Dr. Williams",
+      "hospital": "Sunrise Clinic",
+      "diagnosis": [
+        "lung cancer",
+        "emphysema"
+      ],
+      "medicines": [
+        {
+          "name": "Ipratropium",
+          "dosage": "50mg",
+          "frequency": "before sleep"
+        },
+        {
+          "name": "Tetracycline",
+          "dosage": "10mg",
+          "frequency": "once daily"
+        },
+        {
+          "name": "Colchicine",
+          "dosage": "100mg",
+          "frequency": "once daily"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Schedule a follow-up in 2 weeks.",
+        "- Return to clinic if symptoms worsen.",
+        "- Get adequate rest and avoid strenuous activity.",
+        "Signature:",
+        "Consultant: Dr. Williams"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_8.png",
+    "type": "printed",
+    "raw_text": "CityCare Hospital - Discharge Summary\nPatient Name : Laura Garcia\nPatient ID : CH-1936\nAge : 70\nGender : Male\nDate : 20/04/2025\nDiagnosis:\n- infection\nTreatment Summary:\n- Verapamil 50mg once daily\n- Levothyroxine 500mg every 8 hours\n- Diphenhydramine 5mg once daily\nFollow up instructions:\n- Get adequate rest and avoid strenuous activity.\n- Monitor blood sugar levels daily.\n- Continue medications as prescribed.\nSignature:\nConsultant: Dr. Chen",
+    "extracted_data": {
+      "patient_name": "Laura Garcia",
+      "age": "70",
+      "gender": "Male",
+      "date": "20/04/2025",
+      "doctor_name": "Dr. Chen",
+      "hospital": "CityCare Hospital",
+      "diagnosis": [
+        "infection"
+      ],
+      "medicines": [
+        {
+          "name": "Verapamil",
+          "dosage": "50mg",
+          "frequency": "once daily"
+        },
+        {
+          "name": "Levothyroxine",
+          "dosage": "500mg",
+          "frequency": "every 8 hours"
+        },
+        {
+          "name": "Diphenhydramine",
+          "dosage": "5mg",
+          "frequency": "once daily"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Get adequate rest and avoid strenuous activity.",
+        "- Monitor blood sugar levels daily.",
+        "- Continue medications as prescribed.",
+        "Signature:",
+        "Consultant: Dr. Chen"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_9.png",
+    "type": "printed",
+    "raw_text": "St. Mary's Hospital - Discharge Summary\nPatient Name : Sarah Ali\nPatient ID : CH-9407\nAge : 60\nGender : Male\nDate : 23/10/2025\nVitals:\n  BP : 113/93\n  Pulse : 62 bpm\nDiagnosis:\n- sciatica\n- tetanus\nTreatment Summary:\n- Digoxin 250mg after meals\nFollow up instructions:\n- Get adequate rest and avoid strenuous activity.\n- Monitor blood sugar levels daily.\nSignature:\nConsultant: Dr. Chen",
+    "extracted_data": {
+      "patient_name": "Sarah Ali",
+      "age": "60",
+      "gender": "Male",
+      "date": "23/10/2025",
+      "doctor_name": "Dr. Chen",
+      "hospital": "St. Mary's Hospital",
+      "diagnosis": [
+        "sciatica",
+        "tetanus"
+      ],
+      "medicines": [
+        {
+          "name": "Digoxin",
+          "dosage": "250mg",
+          "frequency": "after meals"
+        }
+      ],
+      "vitals": {
+        "bp": "113/93",
+        "pulse": "62"
+      },
+      "instructions": [
+        "- Get adequate rest and avoid strenuous activity.",
+        "- Monitor blood sugar levels daily.",
+        "Signature:",
+        "Consultant: Dr. Chen"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_10.png",
+    "type": "printed",
+    "raw_text": "Apollo Health Centre - Discharge Summary\nPatient Name : Mei Ali\nPatient ID : CH-9376\nAge : 38\nGender : Female\nDate : 21/02/2025\nDiagnosis:\n- dementia\nTreatment Summary:\n- Amoxicillin 100mg before sleep\n- Chlorhexidine 250mg before sleep\n- Meloxicam 100mg twice daily\nFollow up instructions:\n- Avoid high-sugar foods.\n- Return to clinic if symptoms worsen.\nSignature:\nConsultant: Dr. Rodriguez",
+    "extracted_data": {
+      "patient_name": "Mei Ali",
+      "age": "38",
+      "gender": "Female",
+      "date": "21/02/2025",
+      "doctor_name": "Dr. Rodriguez",
+      "hospital": "Apollo Health Centre",
+      "diagnosis": [
+        "dementia"
+      ],
+      "medicines": [
+        {
+          "name": "Amoxicillin",
+          "dosage": "100mg",
+          "frequency": "before sleep"
+        },
+        {
+          "name": "Chlorhexidine",
+          "dosage": "250mg",
+          "frequency": "before sleep"
+        },
+        {
+          "name": "Meloxicam",
+          "dosage": "100mg",
+          "frequency": "twice daily"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Avoid high-sugar foods.",
+        "- Return to clinic if symptoms worsen.",
+        "Signature:",
+        "Consultant: Dr. Rodriguez"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_11.png",
+    "type": "printed",
+    "raw_text": "General Hospital - Discharge Summary\nPatient Name : Michael Johnson\nPatient ID : CH-2046\nAge : 51\nGender : Female\nDate : 22/09/2025\nDiagnosis:\n- diarrhea\nTreatment Summary:\n- Oxcarbazepine 5mg morning and night\n- Potassium Chloride 500mg thrice daily\n- Promethazine 5mg every 8 hours\nFollow up instructions:\n- Schedule a follow-up in 2 weeks.\n- Get adequate rest and avoid strenuous activity.\n- Drink plenty of fluids.\nSignature:\nConsultant: Dr. Lee",
+    "extracted_data": {
+      "patient_name": "Michael Johnson",
+      "age": "51",
+      "gender": "Female",
+      "date": "22/09/2025",
+      "doctor_name": "Dr. Lee",
+      "hospital": "General Hospital",
+      "diagnosis": [
+        "diarrhea"
+      ],
+      "medicines": [
+        {
+          "name": "Oxcarbazepine",
+          "dosage": "5mg",
+          "frequency": "morning and night"
+        },
+        {
+          "name": "Potassium Chloride",
+          "dosage": "500mg",
+          "frequency": "thrice daily"
+        },
+        {
+          "name": "Promethazine",
+          "dosage": "5mg",
+          "frequency": "every 8 hours"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Schedule a follow-up in 2 weeks.",
+        "- Get adequate rest and avoid strenuous activity.",
+        "- Drink plenty of fluids.",
+        "Signature:",
+        "Consultant: Dr. Lee"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_12.png",
+    "type": "printed",
+    "raw_text": "CityCare Hospital - Discharge Summary\nPatient Name : Laura Johnson\nPatient ID : CH-6641\nAge : 39\nGender : Female\nDate : 19/03/2025\nVitals:\n  BP : 133/70\n  Temp : 98.8F\n  Pulse : 70 bpm\nDiagnosis:\n- hypoglycemia\nTreatment Summary:\n- Alprazolam 50mg every 8 hours\nFollow up instructions:\n- Get adequate rest and avoid strenuous activity.\n- Schedule a follow-up in 2 weeks.\nSignature:\nConsultant: Dr. Rodriguez",
+    "extracted_data": {
+      "patient_name": "Laura Johnson",
+      "age": "39",
+      "gender": "Female",
+      "date": "19/03/2025",
+      "doctor_name": "Dr. Rodriguez",
+      "hospital": "CityCare Hospital",
+      "diagnosis": [
+        "hypoglycemia"
+      ],
+      "medicines": [
+        {
+          "name": "Alprazolam",
+          "dosage": "50mg",
+          "frequency": "every 8 hours"
+        }
+      ],
+      "vitals": {
+        "bp": "133/70",
+        "temp": "98.8F",
+        "pulse": "70"
+      },
+      "instructions": [
+        "- Get adequate rest and avoid strenuous activity.",
+        "- Schedule a follow-up in 2 weeks.",
+        "Signature:",
+        "Consultant: Dr. Rodriguez"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_13.png",
+    "type": "printed",
+    "raw_text": "Apollo Health Centre - Discharge Summary\nPatient Name : Fatima O'Brien\nPatient ID : CH-6230\nAge : 78\nGender : Female\nDate : 16/03/2025\nDiagnosis:\n- prostatitis\nTreatment Summary:\n- Allopurinol 10mg twice daily\n- Gabapentin 250mg twice daily\nFollow up instructions:\n- Return to clinic if symptoms worsen.\n- Monitor blood sugar levels daily.\n- Maintain a low-sodium diet.\nSignature:\nConsultant: Dr. Kapoor",
+    "extracted_data": {
+      "patient_name": "Fatima O'Brien",
+      "age": "78",
+      "gender": "Female",
+      "date": "16/03/2025",
+      "doctor_name": "Dr. Kapoor",
+      "hospital": "Apollo Health Centre",
+      "diagnosis": [
+        "prostatitis"
+      ],
+      "medicines": [
+        {
+          "name": "Allopurinol",
+          "dosage": "10mg",
+          "frequency": "twice daily"
+        },
+        {
+          "name": "Gabapentin",
+          "dosage": "250mg",
+          "frequency": "twice daily"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Return to clinic if symptoms worsen.",
+        "- Monitor blood sugar levels daily.",
+        "- Maintain a low-sodium diet.",
+        "Signature:",
+        "Consultant: Dr. Kapoor"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_14.png",
+    "type": "printed",
+    "raw_text": "CityCare Hospital - Discharge Summary\nPatient Name : Fatima O'Brien\nPatient ID : CH-9850\nAge : 30\nGender : Male\nDate : 22/11/2025\nDiagnosis:\n- hepatitis c\nTreatment Summary:\n- Baclofen 500mg once daily\nFollow up instructions:\n- Avoid high-sugar foods.\n- Maintain a low-sodium diet.\nSignature:\nConsultant: Dr. Kapoor",
+    "extracted_data": {
+      "patient_name": "Fatima O'Brien",
+      "age": "30",
+      "gender": "Male",
+      "date": "22/11/2025",
+      "doctor_name": "Dr. Kapoor",
+      "hospital": "CityCare Hospital",
+      "diagnosis": [
+        "hepatitis c"
+      ],
+      "medicines": [
+        {
+          "name": "Baclofen",
+          "dosage": "500mg",
+          "frequency": "once daily"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Avoid high-sugar foods.",
+        "- Maintain a low-sodium diet.",
+        "Signature:",
+        "Consultant: Dr. Kapoor"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_15.png",
+    "type": "handwritten",
+    "raw_text": "Metro City Clinic - Discharge Summary\nPatient Name : Mei Jones\nPatient ID : CH-5405\nAge : 26\nGender : Male\nDate : 24/03/2025\nDiagnosis:\n- infertility\n- benign prostatic hyperplasia\nTreatment Summary:\n- Metformin 500mg before sleep\nFollow up instructions:\n- Maintain a low-sodium diet.\n- Drink plenty of fluids.\n- Avoid high-sugar foods.\nSignature:\nConsultant: Dr. Rodriguez",
+    "extracted_data": {
+      "patient_name": "Mei Jones",
+      "age": "26",
+      "gender": "Male",
+      "date": "24/03/2025",
+      "doctor_name": "Dr. Rodriguez",
+      "hospital": "Metro City Clinic",
+      "diagnosis": [
+        "infertility",
+        "benign prostatic hyperplasia"
+      ],
+      "medicines": [
+        {
+          "name": "Metformin",
+          "dosage": "500mg",
+          "frequency": "before sleep"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Maintain a low-sodium diet.",
+        "- Drink plenty of fluids.",
+        "- Avoid high-sugar foods.",
+        "Signature:",
+        "Consultant: Dr. Rodriguez"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_16.png",
+    "type": "handwritten",
+    "raw_text": "St. Mary's Hospital - Discharge Summary\nPatient Name : Fatima Nakamura\nPatient ID : CH-2527\nAge : 66\nGender : Female\nDate : 18/06/2025\nDiagnosis:\n- gastritis\n- schizophrenia\nTreatment Summary:\n- Rizatriptan 500mg thrice daily\n- Apixaban 5mg once daily\nFollow up instructions:\n- Schedule a follow-up in 2 weeks.\n- Monitor blood sugar levels daily.\n- Avoid high-sugar foods.\nSignature:\nConsultant: Dr. Patel",
+    "extracted_data": {
+      "patient_name": "Fatima Nakamura",
+      "age": "66",
+      "gender": "Female",
+      "date": "18/06/2025",
+      "doctor_name": "Dr. Patel",
+      "hospital": "St. Mary's Hospital",
+      "diagnosis": [
+        "gastritis",
+        "schizophrenia"
+      ],
+      "medicines": [
+        {
+          "name": "Rizatriptan",
+          "dosage": "500mg",
+          "frequency": "thrice daily"
+        },
+        {
+          "name": "Apixaban",
+          "dosage": "5mg",
+          "frequency": "once daily"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Schedule a follow-up in 2 weeks.",
+        "- Monitor blood sugar levels daily.",
+        "- Avoid high-sugar foods.",
+        "Signature:",
+        "Consultant: Dr. Patel"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_17.png",
+    "type": "handwritten",
+    "raw_text": "Mercy Medical Center - Discharge Summary\nPatient Name : David Williams\nPatient ID : CH-3958\nAge : 62\nGender : Male\nDate : 19/03/2025\nDiagnosis:\n- tumor\nTreatment Summary:\n- Trazodone 50mg before sleep\nFollow up instructions:\n- Avoid high-sugar foods.\n- Monitor blood sugar levels daily.\nSignature:\nConsultant: Dr. Kapoor",
+    "extracted_data": {
+      "patient_name": "David Williams",
+      "age": "62",
+      "gender": "Male",
+      "date": "19/03/2025",
+      "doctor_name": "Dr. Kapoor",
+      "hospital": "Mercy Medical Center",
+      "diagnosis": [
+        "tumor"
+      ],
+      "medicines": [
+        {
+          "name": "Trazodone",
+          "dosage": "50mg",
+          "frequency": "before sleep"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Avoid high-sugar foods.",
+        "- Monitor blood sugar levels daily.",
+        "Signature:",
+        "Consultant: Dr. Kapoor"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_18.png",
+    "type": "handwritten",
+    "raw_text": "St. Mary's Hospital - Discharge Summary\nPatient Name : David Miller\nPatient ID : CH-5519\nAge : 20\nGender : Female\nDate : 03/04/2025\nDiagnosis:\n- pleurisy\n- pancreatic cancer\nTreatment Summary:\n- Glipizide 10mg every 8 hours\n- Clopidogrel 500mg twice daily\nFollow up instructions:\n- Continue medications as prescribed.\n- Get adequate rest and avoid strenuous activity.\n- Maintain a low-sodium diet.\nSignature:\nConsultant: Dr. Chen",
+    "extracted_data": {
+      "patient_name": "David Miller",
+      "age": "20",
+      "gender": "Female",
+      "date": "03/04/2025",
+      "doctor_name": "Dr. Chen",
+      "hospital": "St. Mary's Hospital",
+      "diagnosis": [
+        "pleurisy",
+        "pancreatic cancer"
+      ],
+      "medicines": [
+        {
+          "name": "Glipizide",
+          "dosage": "10mg",
+          "frequency": "every 8 hours"
+        },
+        {
+          "name": "Clopidogrel",
+          "dosage": "500mg",
+          "frequency": "twice daily"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Continue medications as prescribed.",
+        "- Get adequate rest and avoid strenuous activity.",
+        "- Maintain a low-sodium diet.",
+        "Signature:",
+        "Consultant: Dr. Chen"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_19.png",
+    "type": "handwritten",
+    "raw_text": "General Hospital - Discharge Summary\nPatient Name : Mei Nakamura\nPatient ID : CH-2264\nAge : 80\nGender : Male\nDate : 22/10/2025\nVitals:\n  BP : 130/85\nDiagnosis:\n- chickenpox\n- rickets\nTreatment Summary:\n- Lorazepam 10mg thrice daily\nFollow up instructions:\n- Schedule a follow-up in 2 weeks.\n- Get adequate rest and avoid strenuous activity.\n- Avoid high-sugar foods.\nSignature:\nConsultant: Dr. Smith",
+    "extracted_data": {
+      "patient_name": "Mei Nakamura",
+      "age": "80",
+      "gender": "Male",
+      "date": "22/10/2025",
+      "doctor_name": "Dr. Smith",
+      "hospital": "General Hospital",
+      "diagnosis": [
+        "chickenpox",
+        "rickets"
+      ],
+      "medicines": [
+        {
+          "name": "Lorazepam",
+          "dosage": "10mg",
+          "frequency": "thrice daily"
+        }
+      ],
+      "vitals": {
+        "bp": "130/85"
+      },
+      "instructions": [
+        "- Schedule a follow-up in 2 weeks.",
+        "- Get adequate rest and avoid strenuous activity.",
+        "- Avoid high-sugar foods.",
+        "Signature:",
+        "Consultant: Dr. Smith"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_20.png",
+    "type": "handwritten",
+    "raw_text": "Sunrise Clinic - Discharge Summary\nPatient Name : Laura O'Brien\nPatient ID : CH-7985\nAge : 61\nGender : Male\nDate : 23/03/2025\nDiagnosis:\n- adhd\n- hyponatremia\nTreatment Summary:\n- Lorazepam 5mg twice daily\nFollow up instructions:\n- Continue medications as prescribed.\n- Maintain a low-sodium diet.\nSignature:\nConsultant: Dr. Chen",
+    "extracted_data": {
+      "patient_name": "Laura O'Brien",
+      "age": "61",
+      "gender": "Male",
+      "date": "23/03/2025",
+      "doctor_name": "Dr. Chen",
+      "hospital": "Sunrise Clinic",
+      "diagnosis": [
+        "adhd",
+        "hyponatremia"
+      ],
+      "medicines": [
+        {
+          "name": "Lorazepam",
+          "dosage": "5mg",
+          "frequency": "twice daily"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Continue medications as prescribed.",
+        "- Maintain a low-sodium diet.",
+        "Signature:",
+        "Consultant: Dr. Chen"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_21.png",
+    "type": "handwritten",
+    "raw_text": "Mercy Medical Center - Discharge Summary\nPatient Name : Michael Davis\nPatient ID : CH-3327\nAge : 60\nGender : Female\nDate : 16/09/2025\nDiagnosis:\n- gallstones\n- psoriasis\nTreatment Summary:\n- Topiramate 10mg after meals\n- Glimepiride 500mg twice daily\nFollow up instructions:\n- Return to clinic if symptoms worsen.\n- Drink plenty of fluids.\nSignature:\nConsultant: Dr. Chen",
+    "extracted_data": {
+      "patient_name": "Michael Davis",
+      "age": "60",
+      "gender": "Female",
+      "date": "16/09/2025",
+      "doctor_name": "Dr. Chen",
+      "hospital": "Mercy Medical Center",
+      "diagnosis": [
+        "gallstones",
+        "psoriasis"
+      ],
+      "medicines": [
+        {
+          "name": "Topiramate",
+          "dosage": "10mg",
+          "frequency": "after meals"
+        },
+        {
+          "name": "Glimepiride",
+          "dosage": "500mg",
+          "frequency": "twice daily"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Return to clinic if symptoms worsen.",
+        "- Drink plenty of fluids.",
+        "Signature:",
+        "Consultant: Dr. Chen"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_22.png",
+    "type": "printed",
+    "raw_text": "St. Mary's Hospital - Discharge Summary\nPatient Name : Carlos Jones\nPatient ID : CH-5327\nAge : 45\nGender : Female\nDate : 05/09/2025\nDiagnosis:\n- huntington disease\nTreatment Summary:\n- Diclofenac 100mg thrice daily\n- Haloperidol 5mg morning and night\nFollow up instructions:\n- Continue medications as prescribed.\n- Drink plenty of fluids.\nSignature:\nConsultant: Dr. Chen",
+    "extracted_data": {
+      "patient_name": "Carlos Jones",
+      "age": "45",
+      "gender": "Female",
+      "date": "05/09/2025",
+      "doctor_name": "Dr. Chen",
+      "hospital": "St. Mary's Hospital",
+      "diagnosis": [
+        "huntington disease"
+      ],
+      "medicines": [
+        {
+          "name": "Diclofenac",
+          "dosage": "100mg",
+          "frequency": "thrice daily"
+        },
+        {
+          "name": "Haloperidol",
+          "dosage": "5mg",
+          "frequency": "morning and night"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Continue medications as prescribed.",
+        "- Drink plenty of fluids.",
+        "Signature:",
+        "Consultant: Dr. Chen"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_23.png",
+    "type": "printed",
+    "raw_text": "CityCare Hospital - Discharge Summary\nPatient Name : Aisha Jones\nPatient ID : CH-8475\nAge : 37\nGender : Female\nDate : 11/11/2025\nDiagnosis:\n- guillain barre syndrome\n- schizophrenia\nTreatment Summary:\n- Oxycodone 100mg every 8 hours\n- Metronidazole 500mg every 8 hours\n- Metronidazole 500mg before sleep\nFollow up instructions:\n- Return to clinic if symptoms worsen.\n- Get adequate rest and avoid strenuous activity.\n- Continue medications as prescribed.\nSignature:\nConsultant: Dr. Williams",
+    "extracted_data": {
+      "patient_name": "Aisha Jones",
+      "age": "37",
+      "gender": "Female",
+      "date": "11/11/2025",
+      "doctor_name": "Dr. Williams",
+      "hospital": "CityCare Hospital",
+      "diagnosis": [
+        "guillain barre syndrome",
+        "schizophrenia"
+      ],
+      "medicines": [
+        {
+          "name": "Oxycodone",
+          "dosage": "100mg",
+          "frequency": "every 8 hours"
+        },
+        {
+          "name": "Metronidazole",
+          "dosage": "500mg",
+          "frequency": "every 8 hours"
+        },
+        {
+          "name": "Metronidazole",
+          "dosage": "500mg",
+          "frequency": "before sleep"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Return to clinic if symptoms worsen.",
+        "- Get adequate rest and avoid strenuous activity.",
+        "- Continue medications as prescribed.",
+        "Signature:",
+        "Consultant: Dr. Williams"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_24.png",
+    "type": "printed",
+    "raw_text": "Mercy Medical Center - Discharge Summary\nPatient Name : Mei Ali\nPatient ID : CH-8492\nAge : 32\nGender : Male\nDate : 07/03/2025\nVitals:\n  BP : 149/80\n  Temp : 98.8F\nDiagnosis:\n- kidney cancer\n- edema\nTreatment Summary:\n- Ceftriaxone 100mg every 8 hours\nFollow up instructions:\n- Get adequate rest and avoid strenuous activity.\n- Maintain a low-sodium diet.\nSignature:\nConsultant: Dr. Williams",
+    "extracted_data": {
+      "patient_name": "Mei Ali",
+      "age": "32",
+      "gender": "Male",
+      "date": "07/03/2025",
+      "doctor_name": "Dr. Williams",
+      "hospital": "Mercy Medical Center",
+      "diagnosis": [
+        "kidney cancer",
+        "edema"
+      ],
+      "medicines": [
+        {
+          "name": "Ceftriaxone",
+          "dosage": "100mg",
+          "frequency": "every 8 hours"
+        }
+      ],
+      "vitals": {
+        "bp": "149/80",
+        "temp": "98.8F"
+      },
+      "instructions": [
+        "- Get adequate rest and avoid strenuous activity.",
+        "- Maintain a low-sodium diet.",
+        "Signature:",
+        "Consultant: Dr. Williams"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_25.png",
+    "type": "printed",
+    "raw_text": "Mercy Medical Center - Discharge Summary\nPatient Name : Michael Kumar\nPatient ID : CH-4720\nAge : 44\nGender : Male\nDate : 01/07/2025\nVitals:\n  BP : 142/73\n  Temp : 98.6F\nDiagnosis:\n- tinnitus\n- appendicitis\nTreatment Summary:\n- Esomeprazole 100mg twice daily\nFollow up instructions:\n- Avoid high-sugar foods.\n- Continue medications as prescribed.\nSignature:\nConsultant: Dr. Smith",
+    "extracted_data": {
+      "patient_name": "Michael Kumar",
+      "age": "44",
+      "gender": "Male",
+      "date": "01/07/2025",
+      "doctor_name": "Dr. Smith",
+      "hospital": "Mercy Medical Center",
+      "diagnosis": [
+        "tinnitus",
+        "appendicitis"
+      ],
+      "medicines": [
+        {
+          "name": "Esomeprazole",
+          "dosage": "100mg",
+          "frequency": "twice daily"
+        }
+      ],
+      "vitals": {
+        "bp": "142/73",
+        "temp": "98.6F"
+      },
+      "instructions": [
+        "- Avoid high-sugar foods.",
+        "- Continue medications as prescribed.",
+        "Signature:",
+        "Consultant: Dr. Smith"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_26.png",
+    "type": "handwritten",
+    "raw_text": "St. Mary's Hospital - Discharge Summary\nPatient Name : Emily Patel\nPatient ID : CH-7332\nAge : 29\nGender : Female\nDate : 27/10/2025\nDiagnosis:\n- rickets\n- pelvic inflammatory disease\nTreatment Summary:\n- Cetirizine 10mg after meals\nFollow up instructions:\n- Return to clinic if symptoms worsen.\n- Get adequate rest and avoid strenuous activity.\n- Maintain a low-sodium diet.\nSignature:\nConsultant: Dr. Adams",
+    "extracted_data": {
+      "patient_name": "Emily Patel",
+      "age": "29",
+      "gender": "Female",
+      "date": "27/10/2025",
+      "doctor_name": "Dr. Adams",
+      "hospital": "St. Mary's Hospital",
+      "diagnosis": [
+        "rickets",
+        "pelvic inflammatory disease"
+      ],
+      "medicines": [
+        {
+          "name": "Cetirizine",
+          "dosage": "10mg",
+          "frequency": "after meals"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Return to clinic if symptoms worsen.",
+        "- Get adequate rest and avoid strenuous activity.",
+        "- Maintain a low-sodium diet.",
+        "Signature:",
+        "Consultant: Dr. Adams"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_27.png",
+    "type": "handwritten",
+    "raw_text": "St. Mary's Hospital - Discharge Summary\nPatient Name : Laura Johnson\nPatient ID : CH-4168\nAge : 34\nGender : Female\nDate : 01/10/2025\nDiagnosis:\n- psoriasis\nTreatment Summary:\n- Carbamazepine 100mg before sleep\n- Diclofenac 50mg thrice daily\nFollow up instructions:\n- Get adequate rest and avoid strenuous activity.\n- Return to clinic if symptoms worsen.\nSignature:\nConsultant: Dr. Patel",
+    "extracted_data": {
+      "patient_name": "Laura Johnson",
+      "age": "34",
+      "gender": "Female",
+      "date": "01/10/2025",
+      "doctor_name": "Dr. Patel",
+      "hospital": "St. Mary's Hospital",
+      "diagnosis": [
+        "psoriasis"
+      ],
+      "medicines": [
+        {
+          "name": "Carbamazepine",
+          "dosage": "100mg",
+          "frequency": "before sleep"
+        },
+        {
+          "name": "Diclofenac",
+          "dosage": "50mg",
+          "frequency": "thrice daily"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Get adequate rest and avoid strenuous activity.",
+        "- Return to clinic if symptoms worsen.",
+        "Signature:",
+        "Consultant: Dr. Patel"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_28.png",
+    "type": "printed",
+    "raw_text": "CityCare Hospital - Discharge Summary\nPatient Name : Emily Ali\nPatient ID : CH-6770\nAge : 40\nGender : Male\nDate : 03/01/2025\nDiagnosis:\n- lupus\nTreatment Summary:\n- Promethazine 10mg before sleep\nFollow up instructions:\n- Continue medications as prescribed.\n- Schedule a follow-up in 2 weeks.\nSignature:\nConsultant: Dr. Williams",
+    "extracted_data": {
+      "patient_name": "Emily Ali",
+      "age": "40",
+      "gender": "Male",
+      "date": "03/01/2025",
+      "doctor_name": "Dr. Williams",
+      "hospital": "CityCare Hospital",
+      "diagnosis": [
+        "lupus"
+      ],
+      "medicines": [
+        {
+          "name": "Promethazine",
+          "dosage": "10mg",
+          "frequency": "before sleep"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Continue medications as prescribed.",
+        "- Schedule a follow-up in 2 weeks.",
+        "Signature:",
+        "Consultant: Dr. Williams"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_29.png",
+    "type": "printed",
+    "raw_text": "Sunrise Clinic - Discharge Summary\nPatient Name : John Garcia\nPatient ID : CH-3467\nAge : 41\nGender : Female\nDate : 15/10/2025\nDiagnosis:\n- sinusitis\nTreatment Summary:\n- Cetirizine 5mg twice daily\n- Furosemide 500mg morning and night\nFollow up instructions:\n- Drink plenty of fluids.\n- Avoid high-sugar foods.\nSignature:\nConsultant: Dr. Lee",
+    "extracted_data": {
+      "patient_name": "John Garcia",
+      "age": "41",
+      "gender": "Female",
+      "date": "15/10/2025",
+      "doctor_name": "Dr. Lee",
+      "hospital": "Sunrise Clinic",
+      "diagnosis": [
+        "sinusitis"
+      ],
+      "medicines": [
+        {
+          "name": "Cetirizine",
+          "dosage": "5mg",
+          "frequency": "twice daily"
+        },
+        {
+          "name": "Furosemide",
+          "dosage": "500mg",
+          "frequency": "morning and night"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Drink plenty of fluids.",
+        "- Avoid high-sugar foods.",
+        "Signature:",
+        "Consultant: Dr. Lee"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_30.png",
+    "type": "handwritten",
+    "raw_text": "CityCare Hospital - Discharge Summary\nPatient Name : Emily Garcia\nPatient ID : CH-6796\nAge : 71\nGender : Male\nDate : 23/09/2025\nVitals:\n  BP : 119/95\n  Pulse : 98 bpm\nDiagnosis:\n- hepatitis a\n- obesity\nTreatment Summary:\n- Glyburide 50mg every 8 hours\n- Lisinopril 250mg twice daily\nFollow up instructions:\n- Schedule a follow-up in 2 weeks.\n- Avoid high-sugar foods.\n- Return to clinic if symptoms worsen.\nSignature:\nConsultant: Dr. Adams",
+    "extracted_data": {
+      "patient_name": "Emily Garcia",
+      "age": "71",
+      "gender": "Male",
+      "date": "23/09/2025",
+      "doctor_name": "Dr. Adams",
+      "hospital": "CityCare Hospital",
+      "diagnosis": [
+        "hepatitis a",
+        "obesity"
+      ],
+      "medicines": [
+        {
+          "name": "Glyburide",
+          "dosage": "50mg",
+          "frequency": "every 8 hours"
+        },
+        {
+          "name": "Lisinopril",
+          "dosage": "250mg",
+          "frequency": "twice daily"
+        }
+      ],
+      "vitals": {
+        "bp": "119/95",
+        "pulse": "98"
+      },
+      "instructions": [
+        "- Schedule a follow-up in 2 weeks.",
+        "- Avoid high-sugar foods.",
+        "- Return to clinic if symptoms worsen.",
+        "Signature:",
+        "Consultant: Dr. Adams"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_31.png",
+    "type": "handwritten",
+    "raw_text": "General Hospital - Discharge Summary\nPatient Name : Laura Johnson\nPatient ID : CH-8862\nAge : 67\nGender : Male\nDate : 02/10/2025\nDiagnosis:\n- ovarian cancer\n- prostate cancer\nTreatment Summary:\n- Nystatin 100mg before sleep\nFollow up instructions:\n- Schedule a follow-up in 2 weeks.\n- Monitor blood sugar levels daily.\nSignature:\nConsultant: Dr. Rodriguez",
+    "extracted_data": {
+      "patient_name": "Laura Johnson",
+      "age": "67",
+      "gender": "Male",
+      "date": "02/10/2025",
+      "doctor_name": "Dr. Rodriguez",
+      "hospital": "General Hospital",
+      "diagnosis": [
+        "ovarian cancer",
+        "prostate cancer"
+      ],
+      "medicines": [
+        {
+          "name": "Nystatin",
+          "dosage": "100mg",
+          "frequency": "before sleep"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Schedule a follow-up in 2 weeks.",
+        "- Monitor blood sugar levels daily.",
+        "Signature:",
+        "Consultant: Dr. Rodriguez"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_32.png",
+    "type": "handwritten",
+    "raw_text": "Metro City Clinic - Discharge Summary\nPatient Name : Jane O'Brien\nPatient ID : CH-4269\nAge : 55\nGender : Female\nDate : 13/11/2025\nVitals:\n  BP : 149/70\nDiagnosis:\n- autism\n- vasculitis\nTreatment Summary:\n- Lactulose 50mg twice daily\n- Amiodarone 50mg once daily\nFollow up instructions:\n- Continue medications as prescribed.\n- Avoid high-sugar foods.\nSignature:\nConsultant: Dr. Kapoor",
+    "extracted_data": {
+      "patient_name": "Jane O'Brien",
+      "age": "55",
+      "gender": "Female",
+      "date": "13/11/2025",
+      "doctor_name": "Dr. Kapoor",
+      "hospital": "Metro City Clinic",
+      "diagnosis": [
+        "autism",
+        "vasculitis"
+      ],
+      "medicines": [
+        {
+          "name": "Lactulose",
+          "dosage": "50mg",
+          "frequency": "twice daily"
+        },
+        {
+          "name": "Amiodarone",
+          "dosage": "50mg",
+          "frequency": "once daily"
+        }
+      ],
+      "vitals": {
+        "bp": "149/70"
+      },
+      "instructions": [
+        "- Continue medications as prescribed.",
+        "- Avoid high-sugar foods.",
+        "Signature:",
+        "Consultant: Dr. Kapoor"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_33.png",
+    "type": "handwritten",
+    "raw_text": "Apollo Health Centre - Discharge Summary\nPatient Name : Carlos Nakamura\nPatient ID : CH-9705\nAge : 66\nGender : Female\nDate : 22/04/2025\nDiagnosis:\n- tinnitus\nTreatment Summary:\n- Warfarin 250mg thrice daily\n- Latanoprost 5mg before sleep\n- Diazepam 250mg before sleep\nFollow up instructions:\n- Avoid high-sugar foods.\n- Monitor blood sugar levels daily.\nSignature:\nConsultant: Dr. Lee",
+    "extracted_data": {
+      "patient_name": "Carlos Nakamura",
+      "age": "66",
+      "gender": "Female",
+      "date": "22/04/2025",
+      "doctor_name": "Dr. Lee",
+      "hospital": "Apollo Health Centre",
+      "diagnosis": [
+        "tinnitus"
+      ],
+      "medicines": [
+        {
+          "name": "Warfarin",
+          "dosage": "250mg",
+          "frequency": "thrice daily"
+        },
+        {
+          "name": "Latanoprost",
+          "dosage": "5mg",
+          "frequency": "before sleep"
+        },
+        {
+          "name": "Diazepam",
+          "dosage": "250mg",
+          "frequency": "before sleep"
+        }
+      ],
+      "vitals": {},
+      "instructions": [
+        "- Avoid high-sugar foods.",
+        "- Monitor blood sugar levels daily.",
+        "Signature:",
+        "Consultant: Dr. Lee"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_34.png",
+    "type": "handwritten",
+    "raw_text": "Metro City Clinic - Discharge Summary\nPatient Name : Ravi Garcia\nPatient ID : CH-7607\nAge : 64\nGender : Male\nDate : 13/04/2025\nVitals:\n  BP : 145/77\n  Temp : 99.2F\nDiagnosis:\n- urinary incontinence\n- gastroesophageal reflux disease\nTreatment Summary:\n- Amiodarone 500mg before sleep\nFollow up instructions:\n- Continue medications as prescribed.\n- Get adequate rest and avoid strenuous activity.\nSignature:\nConsultant: Dr. Lee",
+    "extracted_data": {
+      "patient_name": "Ravi Garcia",
+      "age": "64",
+      "gender": "Male",
+      "date": "13/04/2025",
+      "doctor_name": "Dr. Lee",
+      "hospital": "Metro City Clinic",
+      "diagnosis": [
+        "urinary incontinence",
+        "gastroesophageal reflux disease"
+      ],
+      "medicines": [
+        {
+          "name": "Amiodarone",
+          "dosage": "500mg",
+          "frequency": "before sleep"
+        }
+      ],
+      "vitals": {
+        "bp": "145/77",
+        "temp": "99.2F"
+      },
+      "instructions": [
+        "- Continue medications as prescribed.",
+        "- Get adequate rest and avoid strenuous activity.",
+        "Signature:",
+        "Consultant: Dr. Lee"
+      ]
+    }
+  },
+  {
+    "image_path": "data/raw/synthetic_35.png",
+    "type": "handwritten",
+    "raw_text": "Metro City Clinic - Discharge Summary\nPatient Name : John Miller\nPatient ID : CH-9122\nAge : 58\nGender : Female\nDate : 08/07/2025\nVitals:\n  BP : 117/79\nDiagnosis:\n- sepsis\n- neuropathy\nTreatment Summary:\n- Folic Acid 50mg after meals\n- Sucralfate 250mg every 8 hours\n- Dabigatran 10mg twice daily\nFollow up instructions:\n- Schedule a follow-up in 2 weeks.\n- Drink plenty of fluids.\n- Monitor blood sugar levels daily.\nSignature:\nConsultant: Dr. Smith",
+    "extracted_data": {
+      "patient_name": "John Miller",
+      "age": "58",
+      "gender": "Female",
+      "date": "08/07/2025",
+      "doctor_name": "Dr. Smith",
+      "hospital": "Metro City Clinic",
+      "diagnosis": [
+        "sepsis",
+        "neuropathy"
+      ],
+      "medicines": [
+        {
+          "name": "Folic Acid",
+          "dosage": "50mg",
+          "frequency": "after meals"
+        },
+        {
+          "name": "Sucralfate",
+          "dosage": "250mg",
+          "frequency": "every 8 hours"
+        },
+        {
+          "name": "Dabigatran",
+          "dosage": "10mg",
+          "frequency": "twice daily"
+        }
+      ],
+      "vitals": {
+        "bp": "117/79"
+      },
+      "instructions": [
+        "- Schedule a follow-up in 2 weeks.",
+        "- Drink plenty of fluids.",
+        "- Monitor blood sugar levels daily.",
+        "Signature:",
+        "Consultant: Dr. Smith"
+      ]
+    }
   }
 ]

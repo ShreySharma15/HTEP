@@ -61,3 +61,6 @@ htep-ai/data/**
 # ---------------------------
 *.log
 *.tmp
+
+# Jupyter autosave copies
+.ipynb_checkpoints/
