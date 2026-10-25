@@ -6,6 +6,7 @@ import io
 import pytest
 
 from src.nlp.medical_extractor import MedicalDocExtractor
+from src.nlp.ocr_postprocessor import OCRPostProcessor
 from src.ocr.extractor import OCRPage
 from src.pipeline.digitizer import Digitizer
 from src.pipeline.grounding import is_grounded
@@ -217,6 +218,80 @@ def test_rules_tolerate_handwriting_ocr_slips():
     assert data["instructions"][0] == "Avoid spicy food"
     assert data["doctor_name"] == "Dr. Haya Abdi"
     assert {"name": "DICLOFENAC SODIUM", "dosage": None, "frequency": "thrice", "duration": None} in data["medicines"]
+
+
+# ---------------------------------------------------------------- handwritten layouts
+# Invented patients; the layouts follow real handwritten prescriptions.
+
+@pytest.mark.parametrize("line, expected", [
+    ("Date: 18th April, 2023", "18th April, 2023"),
+    ("Age: 29 Sex: M Date: 12-03-90", "12-03-90"),
+    ("Date: March 4, 2024", "March 4, 2024"),
+    ("DOB: 01/02/1980\nDate: 05/06/2024", "05/06/2024"),   # the labelled date wins
+    ("Ref 45/13/22\n7.8.2021", "7.8.2021"),                # not a date: day 45, month 13
+])
+def test_rules_read_handwritten_date_formats(line, expected):
+    assert MedicalDocExtractor([], []).extract(line)["date"] == expected
+
+
+def test_rules_read_age_and_sex_in_brackets():
+    rules = MedicalDocExtractor([], [])
+    data = rules.extract("Name: Ravi K. (34/M)\nRx\nT. Dolo 650 1-0-1")
+    assert (data["patient_name"], data["age"], data["gender"]) == ("Ravi K.", "34", "Male")
+    data = rules.extract("12/1/24\nLakshmi Devi (52)\nCap Omez 20mg once daily")
+    assert (data["patient_name"], data["age"], data["gender"]) == ("Lakshmi Devi", "52", None)
+
+
+def test_rules_join_wrapped_rx_lines_and_skip_notes():
+    text = ("Rx\nC/o cough x 3 days\n"
+            "1) Cap AMOXICILLIN 500mg orally thrice a\nday for 5 days\n"
+            "Cetirizine 10mg\nSig: 1 tab 2X a day\n"
+            "T. Pantocid-D 40mg 1-0-0\nT. Breezy 0-0-1\n"
+            "ADVICE:\n1) Take rest")
+    meds = {m["name"]: m for m in MedicalDocExtractor([], []).extract(text)["medicines"]}
+    assert set(meds) == {"AMOXICILLIN", "Cetirizine", "Pantocid-D", "Breezy"}
+    assert (meds["AMOXICILLIN"]["frequency"], meds["AMOXICILLIN"]["duration"]) == ("thrice a day", "5 days")
+    assert meds["Cetirizine"]["frequency"] == "2X a day"
+    assert (meds["Pantocid-D"]["dosage"], meds["Pantocid-D"]["frequency"]) == ("40mg", "1-0-0")
+    assert meds["Breezy"]["frequency"] == "0-0-1"
+
+
+def test_rules_read_numbered_lines_that_name_a_dosage_form():
+    text = "1) Avoid sun\n2) Calamine Lotion twice daily\n3) Allegra Tab 120 1 at 9AM x 2 weeks"
+    meds = {m["name"]: m for m in MedicalDocExtractor([], []).extract(text)["medicines"]}
+    assert set(meds) == {"Calamine", "Allegra"}
+    assert (meds["Allegra"]["dosage"], meds["Allegra"]["duration"]) == ("120", "2 weeks")
+
+
+def test_rules_read_strength_before_a_dictionary_drug():
+    text = "Imp: dehydration\nAdv: IV 5% Dextrose (iv) stat.\nORS 2 sachets."
+    data = MedicalDocExtractor(["dextrose", "ors"], ["dehydration"]).extract(text)
+    meds = {m["name"]: m for m in data["medicines"]}
+    assert (meds["Dextrose"]["dosage"], meds["Dextrose"]["frequency"]) == ("5%", "stat")
+    assert meds["ORS"]["dosage"] == "2 sachets"
+    assert data["diagnosis"] == ["dehydration"]
+
+
+def test_rules_skip_drugs_named_only_in_the_diagnosis():
+    text = "Diagnosis: Aspirin induced gastritis\nRx:\nTab Pantoprazole 40mg once a day"
+    data = MedicalDocExtractor(["aspirin", "pantoprazole"], []).extract(text)
+    assert [m["name"] for m in data["medicines"]] == ["Pantoprazole"]
+
+
+def test_rules_skip_letterhead_doctor_and_read_institute_letterhead():
+    text = ("Dr. Mehta's EYE CLINIC\nDr. Anil Mehta M.B.B.S., M.S.\n"
+            "Govind Institute of Medical Sciences\nName: Asha")
+    data = MedicalDocExtractor([], []).extract(text)
+    assert data["doctor_name"] == "Dr. Anil Mehta"
+    assert data["hospital"] == "Dr. Mehta's EYE CLINIC"
+    data = MedicalDocExtractor([], []).extract("Govind Institute of Medical Sciences\nName: Asha")
+    assert data["hospital"] == "Govind Institute of Medical Sciences"
+
+
+def test_dictionary_correction_leaves_short_words_alone():
+    # "OPD" is one edit from "copd": correcting it would invent a diagnosis
+    post = OCRPostProcessor().process("OPD Reg no.: 0012\nDiagnosis: Bronchitls")
+    assert post["corrected_text"].startswith("OPD Reg")
 
 
 # ---------------------------------------------------------------- on-device VLM

@@ -53,6 +53,7 @@ cyclobenzaprine
 dabigatran
 dapagliflozin
 dexamethasone
+dextrose
 diazepam
 diclofenac
 digoxin
@@ -151,6 +152,7 @@ olanzapine
 olmesartan
 omeprazole
 ondansetron
+ors
 oseltamivir
 oxcarbazepine
 oxycodone

@@ -151,7 +151,10 @@ class OCRPostProcessor:
         """Try to fuzzy-match a single word against a dictionary."""
         if not RAPIDFUZZ_AVAILABLE or not dictionary:
             return None
-        if len(word) < 3:
+        # One edit is a big change to a short word: "OPD" (outpatient department)
+        # scores 86 against "copd", and correcting it would invent a diagnosis.
+        # Words under 5 letters are only matched exactly.
+        if len(word) < 5:
             return None
 
         result = rf_process.extractOne(

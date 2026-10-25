@@ -188,7 +188,23 @@ hand. Engines that added nothing to the output were removed.
 
 With OCR switched off (true text fed to extraction), fields correct were
 99.7% on the synthetic set but only 37 of 72 on the real prescriptions, so the
-extraction rules, not OCR, are the main limit on real documents.
+extraction rules, not OCR, were the main limit on real documents.
+
+The rules were then extended for the handwritten layouts that failed: dates
+such as "18th April, 2023" and "12-03-90", an age in brackets after the name
+("Ravi K. (34/M)"), Rx lines that wrap or carry their directions on a "Sig:"
+line, one-letter dosage forms ("T. Pantocid-D 40mg 1-0-0"), "3X a day", "Imp:",
+and a strength written before the drug ("IV 5% Dextrose"). The dictionary
+corrector also no longer rewrites words under 5 letters, which had turned
+"OPD" into the diagnosis "COPD".
+
+| Extraction rules | Real fields correct, OCR off | Browser OCR | Server OCR | Synthetic field F1, OCR off |
+|---|---|---|---|---|
+| Before | 37 / 72 | 21 / 72 | 20 / 72 | 0.997 |
+| After | **69 / 72** | **27 / 72** | **22 / 72** | **0.999** |
+
+OCR quality is now the limit: on real handwriting the engines read 54-62% of
+the words.
 
 ## Roadmap
 
