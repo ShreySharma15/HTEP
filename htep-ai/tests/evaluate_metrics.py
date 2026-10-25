@@ -9,7 +9,13 @@ project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
-from app.api import ocr_engine, medical_extractor
+from src.ocr.extractor import OCRExtractor
+from src.nlp.ocr_postprocessor import OCRPostProcessor
+from src.nlp.medical_extractor import MedicalDocExtractor
+
+ocr_engine = OCRExtractor()
+_postprocessor = OCRPostProcessor()
+medical_extractor = MedicalDocExtractor(_postprocessor.drugs, _postprocessor.diseases)
 
 def compute_cer(truth, pred):
     dist = Levenshtein.distance(truth.strip(), pred.strip())

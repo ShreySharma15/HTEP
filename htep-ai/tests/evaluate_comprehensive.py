@@ -214,12 +214,12 @@ def run_evaluation(gt_file: str) -> Dict[str, Any]:
     """Run the full evaluation pipeline and return structured results."""
 
     # Late import so model loading happens only when we run
-    from app.api import load_engines, ocr_engine, medical_extractor
-    load_engines()
-    # Re-import after load_engines mutates the globals
-    from app import api as _api
-    _ocr = _api.ocr_engine
-    _extractor = _api.medical_extractor
+    from src.ocr.extractor import OCRExtractor
+    from src.nlp.ocr_postprocessor import OCRPostProcessor
+    from src.nlp.medical_extractor import MedicalDocExtractor
+    _ocr = OCRExtractor()
+    _postprocessor = OCRPostProcessor()
+    _extractor = MedicalDocExtractor(_postprocessor.drugs, _postprocessor.diseases)
 
     with open(gt_file, 'r', encoding='utf-8') as f:
         data = json.load(f)

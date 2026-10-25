@@ -7,7 +7,5 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /
     envVars:
-      - key: OCR_ENGINE
-        value: rapid
       - key: VLM_MODE
         value: "off"

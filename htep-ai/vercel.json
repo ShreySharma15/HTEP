@@ -4,7 +4,7 @@
   "functions": {
     "app/api.py": {
       "maxDuration": 300,
-      "excludeFiles": "{public/**,tests/**,scripts/**,docs/**,src/icr/**,src/recognition/**,src/segmentation/**,models/icr_block/**,requirements-research.txt}"
+      "excludeFiles": "{public/**,tests/**,scripts/**,docs/**,requirements-research.txt}"
     }
   }
 }

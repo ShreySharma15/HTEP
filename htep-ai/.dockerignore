@@ -23,12 +23,7 @@ data/fonts/
 tests/
 scripts/
 
-# Research code and models that the server does not load
-# (handwriting ICR, segmentation, training data)
-src/icr/
-src/recognition/
-src/segmentation/
-models/icr_block/
+# Training data the server does not load
 data/datasets/
 data/icr_training/
 

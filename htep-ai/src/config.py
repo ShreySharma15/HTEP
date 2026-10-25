@@ -17,7 +17,6 @@ WEB_DIR = Path(os.getenv("HTEP_WEB_DIR", BASE_DIR / "public"))
 # Specific sub-directories
 RAW_DATA_DIR = DATA_DIR / "raw"
 PROCESSED_DATA_DIR = DATA_DIR / "processed"
-ICR_TRAINING_DIR = DATA_DIR / "icr_training"
 DICTIONARY_DIR = DATA_DIR / "dictionaries"
 SAMPLE_DATA_DIR = DATA_DIR / "sample"
 
@@ -29,9 +28,6 @@ DISEASE_DICT_PATH = Path(os.getenv("HTEP_DISEASE_DICT", DICTIONARY_DIR / "diseas
 DRUG_FUZZY_THRESHOLD = int(os.getenv("HTEP_DRUG_FUZZY_THRESHOLD", "85"))
 DISEASE_FUZZY_THRESHOLD = int(os.getenv("HTEP_DISEASE_FUZZY_THRESHOLD", "85"))
 
-# "rapid" (default, ONNX Runtime), "paddle" (needs paddlepaddle) or "tesseract"
-OCR_ENGINE = os.getenv("OCR_ENGINE", "rapid")
-
 # OCR models committed to the repo, so serverless hosts never download them
 OCR_DET_MODEL_PATH = MODELS_DIR / "ocr" / "PP-OCRv6_det_small.onnx"
 OCR_REC_MODEL_PATH = MODELS_DIR / "ocr" / "en_PP-OCRv5_rec_mobile.onnx"
@@ -40,9 +36,6 @@ OCR_REC_MODEL_PATH = MODELS_DIR / "ocr" / "en_PP-OCRv5_rec_mobile.onnx"
 # 4.5 MB request body, 300 s per request)
 MAX_UPLOAD_MB = float(os.getenv("HTEP_MAX_UPLOAD_MB", "4"))
 MAX_PDF_PAGES = int(os.getenv("HTEP_MAX_PDF_PAGES", "10"))
-
-# Tesseract Configuration
-TESSERACT_CMD_PATH = os.getenv("TESSERACT_CMD_PATH", "tesseract")
 
 # Vision-language model (optional, runs as a separate service; see src/vlm/client.py)
 # VLM_URL empty = disabled. VLM_API is "ollama" or "openai" (vLLM and other

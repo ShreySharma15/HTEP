@@ -61,7 +61,7 @@ htep-ai/
   app/api.py              Flask API: /api/extract (browser OCR text), /api/digitize
                           (server OCR), /api/merge (VLM answer), /api/status
   src/pipeline/           digitizer.py (orchestration), grounding.py
-  src/ocr/extractor.py    OCR engines: rapid (default), paddle, tesseract
+  src/ocr/extractor.py    server OCR (RapidOCR), the fallback without WebGPU
   src/nlp/                field extraction, dictionary correction, classifier
   src/vlm/client.py       VLM client (Ollama or OpenAI-compatible API)
   public/                 static frontend (served by Vercel's CDN)
@@ -71,9 +71,8 @@ htep-ai/
   pyproject.toml          runtime dependencies + Vercel entrypoint
   vercel.json             function limits (300 s) and bundle exclusions
   tests/test_digitizer.py pipeline, grounding and API tests
-  src/icr, src/recognition, src/segmentation, models/icr_block/,
-  requirements-research.txt
-                          research: handwriting ICR experiments, not used by the server
+  tests/evaluate_comprehensive.py
+                          OCR + extraction metrics (CER, WER, entity F1)
 ```
 
 ## Run locally
@@ -172,6 +171,24 @@ computer.
 | Time per image (CPU) | ~18 s | ~1.5–2 s |
 | Engine start-up | ~110 s | ~2 s |
 | Peak memory | 2.5 to 4.7 GB | about 650 MB |
+
+## OCR engine comparison (October 2026)
+
+Every engine in the codebase was scored on `tests/ground_truth.json` (37
+synthetic documents) and on 7 real handwritten prescriptions, transcribed by
+hand. Engines that added nothing to the output were removed.
+
+| Engine | Synthetic field F1 | Real handwriting: words read | Real fields correct (of 72) | Time per document | Status |
+|---|---|---|---|---|---|
+| PaddleOCR PP-OCRv6 medium, ONNX in the browser | 0.932 | **62%** | **21** | ~2 s (GPU) | primary |
+| RapidOCR: PP-OCRv6 small + English PP-OCRv5 (server) | **0.982** | 54% | 20 | 2-5 s (CPU) | fallback without WebGPU |
+| PaddleOCR framework (same models as the browser) | 0.934 | 59% | 19 | ~13 s (CPU) | removed: duplicates the browser engine |
+| Tesseract 5.5 | 0.928 | 22% | 3 | 0.2 s | removed |
+| Block ICR (TensorFlow CNN) | 0.000 | 1% | 0 | 1.2 s | removed |
+
+With OCR switched off (true text fed to extraction), fields correct were
+99.7% on the synthetic set but only 37 of 72 on the real prescriptions, so the
+extraction rules, not OCR, are the main limit on real documents.
 
 ## Roadmap
 
